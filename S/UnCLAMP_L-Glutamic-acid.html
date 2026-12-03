@@ -1,0 +1,2868 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>L-Glutamic acid | UnCLAMP</title>
+  <meta name="description" content="UnCLAMP annotated metabolite page for Hypotaurine: protein correlation clusters containing this metabolite across tissues and ion modes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600;700&display=swap">
+  <style>
+:root {
+  color-scheme: light;
+
+  /* Ink and surfaces */
+  --ink:        #241a2e;
+  --ink-soft:   #5d5370;
+  --ink-faint:  #8b8199;
+  --page:       #faf8fc;
+  --surface:    #ffffff;
+  --tint:       #f3eef8;
+  --tint-deep:  #e6dcf0;
+
+  /* Violets */
+  --purple-800: #4a2a63;
+  --purple-700: #6b3f8a;
+  --purple-600: #8257a8;
+  --purple-500: #9b7bbd;
+  --purple-300: #c9b6dd;
+  --purple-200: #e3d8ee;
+
+  /* Lines */
+  --line:       #e8e1f0;
+  --line-firm:  #cabfdd;
+
+  /* Coefficient encoding: intensity carries strength, side of zero carries sign */
+  --bar-weak:   #c9bae0;
+  --bar-strong: #6f4b9e;
+
+  /* Chart grid: label column / track column. The bar rows, the axis and the
+     threshold guides all read these, so they stay in register. */
+  --label-col: 30%;
+  --track-col: 68%;
+
+  --radius-card: 14px;
+  --radius-sm: 7px;
+  --focus: #136b39;
+
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--purple-700); text-underline-offset: 2px; }
+a:hover { color: var(--purple-800); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(74, 42, 99, 0.04);
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.brand-name {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.brand-name b { color: var(--purple-600); font-weight: 700; }
+
+.brand-expansion {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--ink-soft);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  gap: 26px;
+  font-size: 15px;
+  flex: 0 0 auto;
+}
+
+.main-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--purple-700);
+  border-bottom-color: var(--purple-500);
+}
+
+/* ---------- Page frame ---------- */
+
+.page-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 28px 56px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink-faint);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+.breadcrumb a:hover { color: var(--purple-700); text-decoration: underline; }
+.breadcrumb strong { color: var(--ink); font-weight: 600; font-family: var(--mono); font-size: 13.5px; }
+.breadcrumb .sep { color: var(--purple-300); }
+
+/* ---------- Protein hero ---------- */
+
+.feature-head {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--purple-600);
+  border-radius: var(--radius-card);
+  padding: 22px 26px 0;
+  margin-bottom: 18px;
+}
+
+.feature-kicker {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  background: var(--tint);
+  border: 1px solid var(--line-firm);
+  color: var(--purple-800);
+}
+
+.tag .tag-key { color: var(--ink-soft); }
+.tag .tag-value { font-weight: 600; }
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  border-top: 1px solid var(--line);
+  margin: 0 -26px;
+}
+
+.stat {
+  padding: 14px 26px 18px;
+  border-right: 1px solid var(--line);
+}
+.stat:last-child { border-right: 0; }
+
+.stat-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stat-value .of {
+  font-size: 13px;
+  color: var(--ink-faint);
+  font-weight: 400;
+  margin-left: 3px;
+}
+
+/* A measure that needs explaining: hovering the label gives the short version,
+   clicking it goes to the fuller account on the About page. */
+.stat-help {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line-firm);
+  cursor: help;
+}
+
+.stat-help:hover {
+  color: var(--purple-700);
+  border-bottom-color: var(--purple-500);
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.panel-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(0deg, var(--tint) 0%, #fbf9fd 100%);
+}
+
+.panel-title h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.panel-note { font-size: 13.5px; color: var(--ink-soft); }
+
+.association-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.8fr) minmax(640px, 2fr);
+  align-items: start;
+}
+
+.subpanel { min-width: 0; }
+.subpanel + .subpanel { border-left: 1px solid var(--line); }
+
+.subpanel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.subpanel-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--purple-800);
+}
+
+.subpanel-head .count { color: var(--ink-faint); font-weight: 400; }
+
+/* ---------- Coefficient chart ---------- */
+/* Rendered by the page script from the JSON data island, into the same markup
+   the other UnCLAMP charts use. */
+
+.chart-wrap { padding: 18px 10px 14px 8px; }
+
+.chart-plot { position: relative; }
+
+.bar-row,
+.chart-axis-row,
+.axis-label-row {
+  display: grid;
+  grid-template-columns: var(--label-col) var(--track-col);
+  width: 100%;
+}
+
+.bar-row {
+  align-items: center;
+  min-height: 42px;
+}
+
+.bar-label {
+  text-align: right;
+  padding-right: 13px;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.bar-gene {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-context {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track { height: 26px; position: relative; min-width: 0; }
+
+.row-zero-line {
+  position: absolute;
+  left: var(--zero-position);
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: #574a66;
+  z-index: 2;
+}
+
+.bar {
+  position: absolute;
+  top: 3px;
+  height: 20px;
+  background: var(--bar-weak);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.bar.positive { left: var(--zero-position); width: var(--bar-width); border-radius: 0 2px 2px 0; }
+.bar.negative { right: calc(100% - var(--zero-position)); width: var(--bar-width); border-radius: 2px 0 0 2px; }
+
+.bar-row.is-strong .bar { background: var(--bar-strong); }
+.bar-row.is-strong .bar-gene { font-weight: 700; }
+.bar-row.is-strong .bar-value { color: var(--purple-800); font-weight: 600; }
+
+.bar-value {
+  position: absolute;
+  top: 4px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.positive-value { left: calc(var(--zero-position) + var(--bar-width) + 7px); }
+.negative-value { right: calc((100% - var(--zero-position)) + var(--bar-width) + 7px); }
+
+/* Long bars carry their value inside, so it never runs off the chart. */
+.bar-row .bar-value.value-inside { color: var(--purple-800); }
+.bar-row.is-strong .bar-value.value-inside { color: #ffffff; }
+.positive-value.value-inside { left: auto; right: calc(100% - var(--zero-position) - var(--bar-width) + 7px); }
+.negative-value.value-inside { right: auto; left: calc(var(--zero-position) - var(--bar-width) + 7px); }
+
+.threshold-guides {
+  position: absolute;
+  left: var(--label-col);
+  width: var(--track-col);
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed var(--purple-500);
+  opacity: 0.6;
+}
+
+.chart-axis-row { margin-top: 2px; }
+
+.tick-track {
+  position: relative;
+  height: 28px;
+  border-top: 1px solid #574a66;
+}
+
+.chart-tick {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1;
+}
+
+.chart-tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 1px;
+  height: 4px;
+  background: #574a66;
+}
+
+.axis-label {
+  text-align: center;
+  margin: 1px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.chart-empty { padding: 18px 16px; color: var(--ink-soft); font-size: 14px; }
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.legend-item { display: inline-flex; align-items: center; gap: 7px; }
+
+.swatch {
+  width: 22px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--bar-weak);
+  flex: 0 0 auto;
+}
+.swatch.strong { background: var(--bar-strong); }
+.swatch.guide-swatch {
+  background: none;
+  border-left: 1px dashed var(--purple-500);
+  width: 1px;
+  height: 14px;
+  margin: 0 10px;
+}
+
+/* ---------- Filters ---------- */
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 12px;
+  padding: 12px 16px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #fbf9fd;
+}
+
+.filters label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.filters input,
+.filters select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 1px solid var(--line-firm);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.filters input:focus,
+.filters select:focus { border-color: var(--purple-500); }
+
+.shown-count { font-size: 13px; color: var(--ink-faint); font-family: var(--mono); }
+
+/* ---------- Cluster table ---------- */
+
+.table-card { display: flex; flex-direction: column; }
+
+.table-scroll {
+  overflow: auto;
+  max-height: 700px;
+  flex: 1 1 auto;
+}
+
+table {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+#cluster-table th,
+#cluster-table td { white-space: nowrap; }
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tint-deep);
+  color: var(--purple-800);
+  border-bottom: 1px solid var(--line-firm);
+  text-align: left;
+  padding: 9px 10px;
+  font-weight: 600;
+}
+
+.sort-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.sort-button .arrow { font-size: 11px; color: var(--purple-600); }
+.sort-button .th-help { border-bottom: 1px dotted var(--line-firm); cursor: help; }
+
+tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f0ebf5;
+  vertical-align: middle;
+}
+
+tbody tr:hover { background: var(--tint); }
+tbody tr.is-strong { background: #fbf9fd; }
+tbody tr.is-strong:hover { background: var(--tint); }
+
+.cluster-link { font-family: var(--mono); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.gene-name { font-weight: 600; }
+.uniprot-wrap { color: var(--ink-faint); white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
+.uniprot-link { font-weight: 500; }
+.nowrap { white-space: nowrap; }
+.muted { color: var(--ink-faint); }
+
+/* Features in the cluster, with the number of annotated metabolites beside it.
+   More than one annotation is a caveat worth seeing, not a warning worth
+   shouting: the count takes a muted amber and explains itself on hover. */
+.feature-count {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.metabolite-count { color: var(--ink-faint); margin-left: 5px; }
+
+.metabolite-count.is-flagged {
+  color: var(--ink-soft);
+  border-bottom: 1px dotted var(--line-firm);
+  cursor: help;
+}
+
+.coef-cell { white-space: nowrap; }
+
+.coef {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+tr.is-strong .coef {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px 1px 7px;
+  border-radius: 999px;
+  background: #e7ddf2;
+  border: 1px solid var(--purple-300);
+  color: var(--purple-800);
+  font-weight: 600;
+  cursor: help;
+}
+
+tr.is-strong .coef::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bar-strong);
+  flex: 0 0 auto;
+}
+
+.explore-links { white-space: nowrap; font-size: 13.5px; }
+.explore-links a { text-decoration: none; font-weight: 500; }
+.explore-links a:hover { text-decoration: underline; }
+
+.table-note {
+  padding: 10px 14px;
+  text-align: center;
+  color: var(--ink-soft);
+  background: #fbf9fd;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Info box ---------- */
+
+.info-box {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 20px;
+  border: 1px solid var(--line-firm);
+  border-left: 3px solid var(--purple-500);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.info-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--purple-600);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.info-box strong { font-weight: 600; }
+.info-box p { margin: 5px 0 0; color: var(--ink-soft); }
+
+/* Developer-only identifier: intentionally invisible on the page. */
+.developer-id {
+  color: var(--page);
+  background: var(--page);
+  font-size: 1px;
+  line-height: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin-top: 1px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .association-grid { grid-template-columns: 1fr; }
+  .subpanel + .subpanel { border-left: 0; border-top: 1px solid var(--line); }
+  :root { --label-col: 24%; --track-col: 74%; }
+}
+
+@media (max-width: 1040px) {
+  .brand-expansion { display: none; }
+}
+
+@media (max-width: 860px) {
+  .header-inner { flex-wrap: wrap; gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .header-inner { padding: 12px 16px; }
+  .page-shell { padding: 16px 14px 40px; }
+  .brand-name { font-size: 24px; }
+  .main-nav { gap: 18px; font-size: 14px; }
+  .feature-head { padding: 18px 18px 0; }
+  .stat-strip { margin: 0 -18px; }
+  .stat { padding: 12px 18px 14px; }
+  .stat-value { font-size: 17px; }
+  .chart-wrap { padding: 14px 6px 10px 6px; }
+  :root { --label-col: 36%; --track-col: 62%; }
+  .bar-label { font-size: 11.5px; padding-right: 8px; }
+  .bar-value { font-size: 11px; }
+  .chart-tick { font-size: 10px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="UnCLAMP home">
+        <span class="brand-name">Un<b>CLAMP</b></span>
+        <span class="brand-expansion">Untargeted Covariation-based Learning of Associations between Metabolites and Proteins</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../metabolites.html">Annotated metabolites</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <strong>L-Glutamic acid</strong>
+    </nav>
+
+    <section class="feature-head">
+      <p class="feature-kicker">Annotated metabolite</p>
+      <h1>L-Glutamic acid</h1>
+
+      <div class="feature-tags">
+        <span class="tag"><span class="tag-key">Tissues</span> <span class="tag-value">Brown adipose tissue; Liver</span></span>
+        <span class="tag"><span class="tag-key">Ion modes</span> <span class="tag-value">ESI+; ESI−</span></span>
+      </div>
+
+      <dl class="stat-strip">
+        <div class="stat">
+          <dt class="stat-label">Correlation clusters</dt>
+          <dd class="stat-value">88</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Unique proteins</dt>
+          <dd class="stat-value">75</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Strong correlations</dt>
+          <dd class="stat-value">8<span class="of">of 88</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel associations-panel">
+      <div class="panel-title">
+        <h2>Correlation clusters containing this metabolite</h2>
+        <span class="panel-note">Peak coefficients above 0.257 or below −0.255 are strong correlations in this dataset.</span>
+      </div>
+
+      <div class="association-grid">
+        <section class="subpanel chart-card" aria-labelledby="chart-title">
+          <div class="subpanel-head">
+            <h3 id="chart-title">Top protein&#8211;metabolite correlation clusters</h3>
+            <span class="count">10 largest coefficients</span>
+          </div>
+
+          <div class="chart-wrap">
+            <div class="chart-plot">
+              <div class="threshold-guides" aria-hidden="true">
+                <span class="guide" style="left: 28.7500%;"></span>
+                <span class="guide" style="left: 71.4167%;"></span>
+              </div>
+              <div class="chart-rows">
+              <div class="bar-row is-strong" data-coef="0.5769122803" title="Pik3r4 (Q8VD65) — Liver, ESI+ — Q8VD65_LPcluster02 — strong correlation">
+                <div class="bar-label">
+                  <span class="bar-gene">Pik3r4</span>
+                  <span class="bar-context">Liver ESI+</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 48.0760%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar positive"></div>
+                  <span class="bar-value positive-value value-inside">0.57691</span>
+                </div>
+              </div>
+              <div class="bar-row is-strong" data-coef="0.3305101571" title="Ube4b (Q9ES00) — Liver, ESI+ — Q9ES00_LPcluster01 — strong correlation">
+                <div class="bar-label">
+                  <span class="bar-gene">Ube4b</span>
+                  <span class="bar-context">Liver ESI+</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 27.5425%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar positive"></div>
+                  <span class="bar-value positive-value value-inside">0.33051</span>
+                </div>
+              </div>
+              <div class="bar-row is-strong" data-coef="0.3274266956" title="Uvrag (Q8K245) — Liver, ESI+ — Q8K245_LPcluster03 — strong correlation">
+                <div class="bar-label">
+                  <span class="bar-gene">Uvrag</span>
+                  <span class="bar-context">Liver ESI+</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 27.2856%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar positive"></div>
+                  <span class="bar-value positive-value value-inside">0.32743</span>
+                </div>
+              </div>
+              <div class="bar-row is-strong" data-coef="0.31828172" title="Dcaf8 (Q8N7N5) — Liver, ESI+ — Q8N7N5_LPcluster05 — strong correlation">
+                <div class="bar-label">
+                  <span class="bar-gene">Dcaf8</span>
+                  <span class="bar-context">Liver ESI+</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 26.5235%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar positive"></div>
+                  <span class="bar-value positive-value value-inside">0.31828</span>
+                </div>
+              </div>
+              <div class="bar-row is-strong" data-coef="0.31049041" title="Cox7a2 (P48771) — Brown adipose tissue, ESI+ — P48771_BPcluster11 — strong correlation">
+                <div class="bar-label">
+                  <span class="bar-gene">Cox7a2</span>
+                  <span class="bar-context">BAT ESI+</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 25.8742%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar positive"></div>
+                  <span class="bar-value positive-value value-inside">0.31049</span>
+                </div>
+              </div>
+              <div class="bar-row" data-coef="-0.22268837" title="Pir (Q9D711) — Brown adipose tissue, ESI− — Q9D711_BNcluster08">
+                <div class="bar-label">
+                  <span class="bar-gene">Pir</span>
+                  <span class="bar-context">BAT ESI-</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 18.5574%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar negative"></div>
+                  <span class="bar-value negative-value">-0.22269</span>
+                </div>
+              </div>
+              <div class="bar-row" data-coef="-0.223770134" title="Cryl1 (Q99KP3) — Liver, ESI+ — Q99KP3_LPcluster03">
+                <div class="bar-label">
+                  <span class="bar-gene">Cryl1</span>
+                  <span class="bar-context">Liver ESI+</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 18.6475%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar negative"></div>
+                  <span class="bar-value negative-value">-0.22377</span>
+                </div>
+              </div>
+              <div class="bar-row" data-coef="-0.230446906" title="Lpin1 (Q91ZP3) — Liver, ESI+ — Q91ZP3_LPcluster09">
+                <div class="bar-label">
+                  <span class="bar-gene">Lpin1</span>
+                  <span class="bar-context">Liver ESI+</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 19.2039%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar negative"></div>
+                  <span class="bar-value negative-value">-0.23045</span>
+                </div>
+              </div>
+              <div class="bar-row is-strong" data-coef="-0.3386193" title="Cyb5r3 (Q9DCN2) — Brown adipose tissue, ESI− — Q9DCN2_BNcluster08 — strong correlation">
+                <div class="bar-label">
+                  <span class="bar-gene">Cyb5r3</span>
+                  <span class="bar-context">BAT ESI-</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 28.2183%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar negative"></div>
+                  <span class="bar-value negative-value value-inside">-0.33862</span>
+                </div>
+              </div>
+              <div class="bar-row is-strong" data-coef="-0.51109075" title="Rnf123 (Q5XPI3-2) — Brown adipose tissue, ESI− — Q5XPI3-2_BNcluster09 — strong correlation">
+                <div class="bar-label">
+                  <span class="bar-gene">Rnf123</span>
+                  <span class="bar-context">BAT ESI-</span>
+                </div>
+                <div class="bar-track" style="--bar-width: 42.5909%; --zero-position: 50.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar negative"></div>
+                  <span class="bar-value negative-value value-inside">-0.51109</span>
+                </div>
+              </div>
+              </div>
+            </div>
+
+            <div class="chart-axis-row" aria-hidden="true">
+              <div></div>
+              <div class="tick-track">
+                <span class="chart-tick" style="left: 0.0000%;">−0.6</span>
+                <span class="chart-tick" style="left: 16.6667%;">−0.4</span>
+                <span class="chart-tick" style="left: 33.3333%;">−0.2</span>
+                <span class="chart-tick" style="left: 50.0000%;">0</span>
+                <span class="chart-tick" style="left: 66.6667%;">0.2</span>
+                <span class="chart-tick" style="left: 83.3333%;">0.4</span>
+                <span class="chart-tick" style="left: 100.0000%;">0.6</span>
+              </div>
+            </div>
+            <div class="axis-label-row">
+              <div></div>
+              <p class="axis-label">peak coefficient</p>
+            </div>
+          </div>
+
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch strong" aria-hidden="true"></span> Strong correlation</span>
+            <span class="legend-item"><span class="swatch" aria-hidden="true"></span> Other non-zero coefficient</span>
+            <span class="legend-item"><span class="swatch guide-swatch" aria-hidden="true"></span> Threshold (−0.255, 0.257)</span>
+          </div>
+        </section>
+
+        <section class="subpanel table-card" aria-labelledby="table-title">
+          <div class="subpanel-head">
+            <h3 id="table-title">All correlation clusters <span class="count">(n = 88)</span></h3>
+            <span class="shown-count" id="shown-count"></span>
+          </div>
+
+          <div class="filters">
+            <label>Search
+              <input id="table-search" type="search" placeholder="Cluster, gene or UniProt">
+            </label>
+            <label>Tissue
+              <select id="tissue-filter">
+                <option value="">All tissues</option><option>Brown adipose tissue</option><option>Liver</option>
+              </select>
+            </label>
+            <label>Ion mode
+              <select id="mode-filter">
+                <option value="">All ion modes</option><option>ESI+</option><option>ESI−</option>
+              </select>
+            </label>
+            <label>Correlation
+              <select id="strength-filter">
+                <option value="all">All</option>
+                <option value="strong">Strong only</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-scroll" tabindex="0">
+            <table id="cluster-table">
+              <thead>
+                <tr>
+                  <th><button class="sort-button" data-sort="text">Cluster <span class="arrow">&#8597;</span></button></th>
+                  <th><button class="sort-button" data-sort="text">Gene (UniProt) <span class="arrow">&#8597;</span></button></th>
+                  <th><button class="sort-button" data-sort="text">Tissue <span class="arrow">&#8597;</span></button></th>
+                  <th><button class="sort-button" data-sort="text">Ion mode <span class="arrow">&#8597;</span></button></th>
+                  <th aria-sort="descending"><button class="sort-button" data-sort="number" data-initial-sort="descending">Peak coefficient <span class="arrow">&#8595;</span></button></th>
+                  <th><button class="sort-button" data-sort="number" title="Mass features in the cluster, with the number of annotated metabolites in that cluster in parentheses. Where that is more than one, the coefficient might not be specific to this metabolite."><span class="th-help">Features</span> <span class="arrow">&#8597;</span></button></th>
+                  <th>Explore</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-strong"
+                  data-coefficient="0.5769122803"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="3"
+                  data-search="q8vd65_lpcluster02 pik3r4 q8vd65">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8VD65_LPcluster02.html">Q8VD65_LPcluster02</a></td>
+                  <td data-sort-value="Pik3r4">
+                    <span class="gene-name">Pik3r4</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8VD65/entry" target="_blank" rel="noopener noreferrer" title="Open Q8VD65 in UniProt">Q8VD65</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.57691228029999997"><span class="coef" title="Strong correlation">0.57691</span></td>
+                  <td class="feature-count" data-value="17">17<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(3)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8VD65_LPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8VD65.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr class="is-strong"
+                  data-coefficient="0.3305101571"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="q9es00_lpcluster01 ube4b q9es00">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9ES00_LPcluster01.html">Q9ES00_LPcluster01</a></td>
+                  <td data-sort-value="Ube4b">
+                    <span class="gene-name">Ube4b</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9ES00/entry" target="_blank" rel="noopener noreferrer" title="Open Q9ES00 in UniProt">Q9ES00</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.33051015709999998"><span class="coef" title="Strong correlation">0.33051</span></td>
+                  <td class="feature-count" data-value="20">20<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9ES00_LPcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9ES00.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr class="is-strong"
+                  data-coefficient="0.3274266956"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="q8k245_lpcluster03 uvrag q8k245">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8K245_LPcluster03.html">Q8K245_LPcluster03</a></td>
+                  <td data-sort-value="Uvrag">
+                    <span class="gene-name">Uvrag</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8K245/entry" target="_blank" rel="noopener noreferrer" title="Open Q8K245 in UniProt">Q8K245</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.32742669559999998"><span class="coef" title="Strong correlation">0.32743</span></td>
+                  <td class="feature-count" data-value="20">20<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8K245_LPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8K245.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr class="is-strong"
+                  data-coefficient="0.31828172"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q8n7n5_lpcluster05 dcaf8 q8n7n5">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8N7N5_LPcluster05.html">Q8N7N5_LPcluster05</a></td>
+                  <td data-sort-value="Dcaf8">
+                    <span class="gene-name">Dcaf8</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8N7N5/entry" target="_blank" rel="noopener noreferrer" title="Open Q8N7N5 in UniProt">Q8N7N5</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.31828171999999999"><span class="coef" title="Strong correlation">0.31828</span></td>
+                  <td class="feature-count" data-value="11">11<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8N7N5_LPcluster05.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8N7N5.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr class="is-strong"
+                  data-coefficient="0.31049041"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="p48771_bpcluster11 cox7a2 p48771">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P48771_BPcluster11.html">P48771_BPcluster11</a></td>
+                  <td data-sort-value="Cox7a2">
+                    <span class="gene-name">Cox7a2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P48771/entry" target="_blank" rel="noopener noreferrer" title="Open P48771 in UniProt">P48771</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.31049040999999999"><span class="coef" title="Strong correlation">0.31049</span></td>
+                  <td class="feature-count" data-value="9">9<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P48771_BPcluster11.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P48771.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr class="is-strong"
+                  data-coefficient="0.271223487"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="q9er39_lpcluster01 tor1a q9er39">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9ER39_LPcluster01.html">Q9ER39_LPcluster01</a></td>
+                  <td data-sort-value="Tor1a">
+                    <span class="gene-name">Tor1a</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9ER39/entry" target="_blank" rel="noopener noreferrer" title="Open Q9ER39 in UniProt">Q9ER39</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.27122348699999999"><span class="coef" title="Strong correlation">0.27122</span></td>
+                  <td class="feature-count" data-value="14">14<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9ER39_LPcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9ER39.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.2345915"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q8bxn7_bpcluster07 ppm1k q8bxn7">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8BXN7_BPcluster07.html">Q8BXN7_BPcluster07</a></td>
+                  <td data-sort-value="Ppm1k">
+                    <span class="gene-name">Ppm1k</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8BXN7/entry" target="_blank" rel="noopener noreferrer" title="Open Q8BXN7 in UniProt">Q8BXN7</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.23459150000000001"><span class="coef">0.23459</span></td>
+                  <td class="feature-count" data-value="8">8<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8BXN7_BPcluster07.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8BXN7.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.1956596"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q8bxn7_bncluster05 ppm1k q8bxn7">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8BXN7_BNcluster05.html">Q8BXN7_BNcluster05</a></td>
+                  <td data-sort-value="Ppm1k">
+                    <span class="gene-name">Ppm1k</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8BXN7/entry" target="_blank" rel="noopener noreferrer" title="Open Q8BXN7 in UniProt">Q8BXN7</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="0.19565959999999999"><span class="coef">0.19566</span></td>
+                  <td class="feature-count" data-value="13">13<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8BXN7_BNcluster05.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8BXN7.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.17453233"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q99j25_bncluster03 mrm1 q99j25">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q99J25_BNcluster03.html">Q99J25_BNcluster03</a></td>
+                  <td data-sort-value="Mrm1">
+                    <span class="gene-name">Mrm1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q99J25/entry" target="_blank" rel="noopener noreferrer" title="Open Q99J25 in UniProt">Q99J25</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="0.17453233000000001"><span class="coef">0.17453</span></td>
+                  <td class="feature-count" data-value="6">6<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q99J25_BNcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q99J25.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.17427274"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q8vct3_lpcluster06 rnpep q8vct3">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8VCT3_LPcluster06.html">Q8VCT3_LPcluster06</a></td>
+                  <td data-sort-value="Rnpep">
+                    <span class="gene-name">Rnpep</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8VCT3/entry" target="_blank" rel="noopener noreferrer" title="Open Q8VCT3 in UniProt">Q8VCT3</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.17427274000000001"><span class="coef">0.17427</span></td>
+                  <td class="feature-count" data-value="9">9<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8VCT3_LPcluster06.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8VCT3.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.1708461547"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="3"
+                  data-search="p60334_bncluster08 cdo1 p60334">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P60334_BNcluster08.html">P60334_BNcluster08</a></td>
+                  <td data-sort-value="Cdo1">
+                    <span class="gene-name">Cdo1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P60334/entry" target="_blank" rel="noopener noreferrer" title="Open P60334 in UniProt">P60334</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="0.1708461547"><span class="coef">0.17085</span></td>
+                  <td class="feature-count" data-value="14">14<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(3)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P60334_BNcluster08.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P60334.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.150485675"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9cqt2_lpcluster03 rbm7 q9cqt2">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9CQT2_LPcluster03.html">Q9CQT2_LPcluster03</a></td>
+                  <td data-sort-value="Rbm7">
+                    <span class="gene-name">Rbm7</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9CQT2/entry" target="_blank" rel="noopener noreferrer" title="Open Q9CQT2 in UniProt">Q9CQT2</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.15048567500000001"><span class="coef">0.15049</span></td>
+                  <td class="feature-count" data-value="9">9<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9CQT2_LPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9CQT2.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.133866286"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="p07901_lpcluster04 hsp90aa1 p07901">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P07901_LPcluster04.html">P07901_LPcluster04</a></td>
+                  <td data-sort-value="Hsp90aa1">
+                    <span class="gene-name">Hsp90aa1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P07901/entry" target="_blank" rel="noopener noreferrer" title="Open P07901 in UniProt">P07901</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.133866286"><span class="coef">0.13387</span></td>
+                  <td class="feature-count" data-value="10">10<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P07901_LPcluster04.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P07901.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.118727411"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="q9wtk3_lpcluster03 gpaa1 q9wtk3">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9WTK3_LPcluster03.html">Q9WTK3_LPcluster03</a></td>
+                  <td data-sort-value="Gpaa1">
+                    <span class="gene-name">Gpaa1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9WTK3/entry" target="_blank" rel="noopener noreferrer" title="Open Q9WTK3 in UniProt">Q9WTK3</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.118727411"><span class="coef">0.11873</span></td>
+                  <td class="feature-count" data-value="13">13<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9WTK3_LPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9WTK3.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.1161679406"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="p55264_bncluster01 adk p55264">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P55264_BNcluster01.html">P55264_BNcluster01</a></td>
+                  <td data-sort-value="Adk">
+                    <span class="gene-name">Adk</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P55264/entry" target="_blank" rel="noopener noreferrer" title="Open P55264 in UniProt">P55264</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="0.11616794060000001"><span class="coef">0.11617</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P55264_BNcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P55264.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.104484224"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="q8bu14_lpcluster02 sec62 q8bu14">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8BU14_LPcluster02.html">Q8BU14_LPcluster02</a></td>
+                  <td data-sort-value="Sec62">
+                    <span class="gene-name">Sec62</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8BU14/entry" target="_blank" rel="noopener noreferrer" title="Open Q8BU14 in UniProt">Q8BU14</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.104484224"><span class="coef">0.10448</span></td>
+                  <td class="feature-count" data-value="10">10<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8BU14_LPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8BU14.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.1032485541"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="q8bwr8_bpcluster11 rhpn2 q8bwr8">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8BWR8_BPcluster11.html">Q8BWR8_BPcluster11</a></td>
+                  <td data-sort-value="Rhpn2">
+                    <span class="gene-name">Rhpn2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8BWR8/entry" target="_blank" rel="noopener noreferrer" title="Open Q8BWR8 in UniProt">Q8BWR8</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="0.1032485541"><span class="coef">0.10325</span></td>
+                  <td class="feature-count" data-value="7">7<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8BWR8_BPcluster11.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8BWR8.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.10184281"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="4"
+                  data-search="q8r0n6_bncluster06 adhfe1 q8r0n6">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8R0N6_BNcluster06.html">Q8R0N6_BNcluster06</a></td>
+                  <td data-sort-value="Adhfe1">
+                    <span class="gene-name">Adhfe1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8R0N6/entry" target="_blank" rel="noopener noreferrer" title="Open Q8R0N6 in UniProt">Q8R0N6</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="0.10184281000000001"><span class="coef">0.10184</span></td>
+                  <td class="feature-count" data-value="17">17<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(4)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8R0N6_BNcluster06.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8R0N6.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0775609304"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="o35711-4_bncluster02 ppfibp2 o35711-4">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_O35711-4_BNcluster02.html">O35711-4_BNcluster02</a></td>
+                  <td data-sort-value="Ppfibp2">
+                    <span class="gene-name">Ppfibp2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/O35711-4/entry" target="_blank" rel="noopener noreferrer" title="Open O35711-4 in UniProt">O35711-4</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="7.7560930400000005E-2"><span class="coef">0.07756</span></td>
+                  <td class="feature-count" data-value="6">6<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_O35711-4_BNcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_O35711-4.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0729528851"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="p60334_bpcluster05 cdo1 p60334">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P60334_BPcluster05.html">P60334_BPcluster05</a></td>
+                  <td data-sort-value="Cdo1">
+                    <span class="gene-name">Cdo1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P60334/entry" target="_blank" rel="noopener noreferrer" title="Open P60334 in UniProt">P60334</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="7.2952885100000003E-2"><span class="coef">0.07295</span></td>
+                  <td class="feature-count" data-value="7">7<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P60334_BPcluster05.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P60334.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.071031571"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q03311_lpcluster07 bche q03311">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q03311_LPcluster07.html">Q03311_LPcluster07</a></td>
+                  <td data-sort-value="Bche">
+                    <span class="gene-name">Bche</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q03311/entry" target="_blank" rel="noopener noreferrer" title="Open Q03311 in UniProt">Q03311</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="7.1031571000000002E-2"><span class="coef">0.07103</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q03311_LPcluster07.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q03311.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0702907484"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q3uv55_bncluster03 nr1d1 q3uv55">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q3UV55_BNcluster03.html">Q3UV55_BNcluster03</a></td>
+                  <td data-sort-value="Nr1d1">
+                    <span class="gene-name">Nr1d1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q3UV55/entry" target="_blank" rel="noopener noreferrer" title="Open Q3UV55 in UniProt">Q3UV55</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="7.0290748400000005E-2"><span class="coef">0.07029</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q3UV55_BNcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q3UV55.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0688586542"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9d1h9-2_bpcluster02 mfap4 q9d1h9-2">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9D1H9-2_BPcluster02.html">Q9D1H9-2_BPcluster02</a></td>
+                  <td data-sort-value="Mfap4">
+                    <span class="gene-name">Mfap4</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9D1H9-2/entry" target="_blank" rel="noopener noreferrer" title="Open Q9D1H9-2 in UniProt">Q9D1H9-2</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="6.8858654199999994E-2"><span class="coef">0.06886</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9D1H9-2_BPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9D1H9-2.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.061123225"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9qz08_lpcluster05 nagk q9qz08">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9QZ08_LPcluster05.html">Q9QZ08_LPcluster05</a></td>
+                  <td data-sort-value="Nagk">
+                    <span class="gene-name">Nagk</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9QZ08/entry" target="_blank" rel="noopener noreferrer" title="Open Q9QZ08 in UniProt">Q9QZ08</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="6.1123225000000003E-2"><span class="coef">0.06112</span></td>
+                  <td class="feature-count" data-value="7">7<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9QZ08_LPcluster05.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9QZ08.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0549719128"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q8cgc4_bpcluster02 lsm14b q8cgc4">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8CGC4_BPcluster02.html">Q8CGC4_BPcluster02</a></td>
+                  <td data-sort-value="Lsm14b">
+                    <span class="gene-name">Lsm14b</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8CGC4/entry" target="_blank" rel="noopener noreferrer" title="Open Q8CGC4 in UniProt">Q8CGC4</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="5.4971912800000002E-2"><span class="coef">0.05497</span></td>
+                  <td class="feature-count" data-value="2">2<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8CGC4_BPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8CGC4.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.05131618"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q8r0n6_bpcluster03 adhfe1 q8r0n6">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8R0N6_BPcluster03.html">Q8R0N6_BPcluster03</a></td>
+                  <td data-sort-value="Adhfe1">
+                    <span class="gene-name">Adhfe1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8R0N6/entry" target="_blank" rel="noopener noreferrer" title="Open Q8R0N6 in UniProt">Q8R0N6</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="5.1316180000000003E-2"><span class="coef">0.05132</span></td>
+                  <td class="feature-count" data-value="6">6<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8R0N6_BPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8R0N6.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0467985589"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9wvl0_bpcluster03 gstz1 q9wvl0">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9WVL0_BPcluster03.html">Q9WVL0_BPcluster03</a></td>
+                  <td data-sort-value="Gstz1">
+                    <span class="gene-name">Gstz1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9WVL0/entry" target="_blank" rel="noopener noreferrer" title="Open Q9WVL0 in UniProt">Q9WVL0</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="4.6798558900000002E-2"><span class="coef">0.04680</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9WVL0_BPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9WVL0.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.045670127"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="o08966_lpcluster06 slc22a1 o08966">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_O08966_LPcluster06.html">O08966_LPcluster06</a></td>
+                  <td data-sort-value="Slc22a1">
+                    <span class="gene-name">Slc22a1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/O08966/entry" target="_blank" rel="noopener noreferrer" title="Open O08966 in UniProt">O08966</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="4.5670126999999998E-2"><span class="coef">0.04567</span></td>
+                  <td class="feature-count" data-value="9">9<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_O08966_LPcluster06.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_O08966.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.043176941"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q69z37_lpcluster02 samd9l q69z37">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q69Z37_LPcluster02.html">Q69Z37_LPcluster02</a></td>
+                  <td data-sort-value="Samd9l">
+                    <span class="gene-name">Samd9l</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q69Z37/entry" target="_blank" rel="noopener noreferrer" title="Open Q69Z37 in UniProt">Q69Z37</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="4.3176941000000003E-2"><span class="coef">0.04318</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q69Z37_LPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q69Z37.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0419879729"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9d0t1_bpcluster01 snu13 q9d0t1">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9D0T1_BPcluster01.html">Q9D0T1_BPcluster01</a></td>
+                  <td data-sort-value="Snu13">
+                    <span class="gene-name">Snu13</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9D0T1/entry" target="_blank" rel="noopener noreferrer" title="Open Q9D0T1 in UniProt">Q9D0T1</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="4.1987972899999997E-2"><span class="coef">0.04199</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9D0T1_BPcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9D0T1.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0403296339"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="o08842_bpcluster04 gfra2 o08842">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_O08842_BPcluster04.html">O08842_BPcluster04</a></td>
+                  <td data-sort-value="Gfra2">
+                    <span class="gene-name">Gfra2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/O08842/entry" target="_blank" rel="noopener noreferrer" title="Open O08842 in UniProt">O08842</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="4.0329633900000002E-2"><span class="coef">0.04033</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_O08842_BPcluster04.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_O08842.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.035444623"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q9jk42_bncluster02 pdk2 q9jk42">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9JK42_BNcluster02.html">Q9JK42_BNcluster02</a></td>
+                  <td data-sort-value="Pdk2">
+                    <span class="gene-name">Pdk2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9JK42/entry" target="_blank" rel="noopener noreferrer" title="Open Q9JK42 in UniProt">Q9JK42</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="3.5444623000000001E-2"><span class="coef">0.03544</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9JK42_BNcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9JK42.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0317220209"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q8cc86_bpcluster02 naprt q8cc86">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8CC86_BPcluster02.html">Q8CC86_BPcluster02</a></td>
+                  <td data-sort-value="Naprt">
+                    <span class="gene-name">Naprt</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8CC86/entry" target="_blank" rel="noopener noreferrer" title="Open Q8CC86 in UniProt">Q8CC86</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="3.1722020900000002E-2"><span class="coef">0.03172</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8CC86_BPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8CC86.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0206699081"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q62280_bpcluster01 ss18 q62280">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q62280_BPcluster01.html">Q62280_BPcluster01</a></td>
+                  <td data-sort-value="Ss18">
+                    <span class="gene-name">Ss18</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q62280/entry" target="_blank" rel="noopener noreferrer" title="Open Q62280 in UniProt">Q62280</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="2.0669908099999999E-2"><span class="coef">0.02067</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q62280_BPcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q62280.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0178783788"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q8vcc9_bncluster06 spon1 q8vcc9">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8VCC9_BNcluster06.html">Q8VCC9_BNcluster06</a></td>
+                  <td data-sort-value="Spon1">
+                    <span class="gene-name">Spon1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8VCC9/entry" target="_blank" rel="noopener noreferrer" title="Open Q8VCC9 in UniProt">Q8VCC9</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="1.7878378800000001E-2"><span class="coef">0.01788</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8VCC9_BNcluster06.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8VCC9.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0171705941"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q8k0t7_bncluster01 unc13c q8k0t7">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8K0T7_BNcluster01.html">Q8K0T7_BNcluster01</a></td>
+                  <td data-sort-value="Unc13c">
+                    <span class="gene-name">Unc13c</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8K0T7/entry" target="_blank" rel="noopener noreferrer" title="Open Q8K0T7 in UniProt">Q8K0T7</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="1.7170594099999999E-2"><span class="coef">0.01717</span></td>
+                  <td class="feature-count" data-value="3">3<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8K0T7_BNcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8K0T7.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.015675824"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q9d1h9-2_bncluster06 mfap4 q9d1h9-2">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9D1H9-2_BNcluster06.html">Q9D1H9-2_BNcluster06</a></td>
+                  <td data-sort-value="Mfap4">
+                    <span class="gene-name">Mfap4</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9D1H9-2/entry" target="_blank" rel="noopener noreferrer" title="Open Q9D1H9-2 in UniProt">Q9D1H9-2</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="1.5675824000000001E-2"><span class="coef">0.01568</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9D1H9-2_BNcluster06.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9D1H9-2.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.014840549"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="1"
+                  data-search="q99n91_bncluster05 mrpl34 q99n91">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q99N91_BNcluster05.html">Q99N91_BNcluster05</a></td>
+                  <td data-sort-value="Mrpl34">
+                    <span class="gene-name">Mrpl34</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q99N91/entry" target="_blank" rel="noopener noreferrer" title="Open Q99N91 in UniProt">Q99N91</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="1.4840549E-2"><span class="coef">0.01484</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q99N91_BNcluster05.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q99N91.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.010580258"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9r1p3_lpcluster02 psmb2 q9r1p3">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9R1P3_LPcluster02.html">Q9R1P3_LPcluster02</a></td>
+                  <td data-sort-value="Psmb2">
+                    <span class="gene-name">Psmb2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9R1P3/entry" target="_blank" rel="noopener noreferrer" title="Open Q9R1P3 in UniProt">Q9R1P3</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="1.0580258E-2"><span class="coef">0.01058</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9R1P3_LPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9R1P3.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0069645841"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q3u213_bpcluster07 serac1 q3u213">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q3U213_BPcluster07.html">Q3U213_BPcluster07</a></td>
+                  <td data-sort-value="Serac1">
+                    <span class="gene-name">Serac1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q3U213/entry" target="_blank" rel="noopener noreferrer" title="Open Q3U213 in UniProt">Q3U213</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="6.9645840999999998E-3"><span class="coef">0.00696</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q3U213_BPcluster07.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q3U213.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.004879183"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="1"
+                  data-search="p48772_bncluster01 cox8b p48772">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P48772_BNcluster01.html">P48772_BNcluster01</a></td>
+                  <td data-sort-value="Cox8b">
+                    <span class="gene-name">Cox8b</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P48772/entry" target="_blank" rel="noopener noreferrer" title="Open P48772 in UniProt">P48772</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="4.8791829999999996E-3"><span class="coef">0.00488</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P48772_BNcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P48772.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0046743101"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="p97822_bpcluster11 anp32e p97822">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P97822_BPcluster11.html">P97822_BPcluster11</a></td>
+                  <td data-sort-value="Anp32e">
+                    <span class="gene-name">Anp32e</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P97822/entry" target="_blank" rel="noopener noreferrer" title="Open P97822 in UniProt">P97822</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="4.6743100999999997E-3"><span class="coef">0.00467</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P97822_BPcluster11.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P97822.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="0.0009506558"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q8vcc9_bpcluster04 spon1 q8vcc9">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8VCC9_BPcluster04.html">Q8VCC9_BPcluster04</a></td>
+                  <td data-sort-value="Spon1">
+                    <span class="gene-name">Spon1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8VCC9/entry" target="_blank" rel="noopener noreferrer" title="Open Q8VCC9 in UniProt">Q8VCC9</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="9.5065579999999996E-4"><span class="coef">0.00095</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8VCC9_BPcluster04.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8VCC9.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0039660739"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9dcl4_bpcluster04 mettl15 q9dcl4">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9DCL4_BPcluster04.html">Q9DCL4_BPcluster04</a></td>
+                  <td data-sort-value="Mettl15">
+                    <span class="gene-name">Mettl15</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9DCL4/entry" target="_blank" rel="noopener noreferrer" title="Open Q9DCL4 in UniProt">Q9DCL4</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-3.9660739000000004E-3"><span class="coef">-0.00397</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9DCL4_BPcluster04.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9DCL4.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.006421475"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="e9q5k4_lpcluster03 cyp2c23 e9q5k4">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_E9Q5K4_LPcluster03.html">E9Q5K4_LPcluster03</a></td>
+                  <td data-sort-value="Cyp2c23">
+                    <span class="gene-name">Cyp2c23</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/E9Q5K4/entry" target="_blank" rel="noopener noreferrer" title="Open E9Q5K4 in UniProt">E9Q5K4</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-6.4214750000000003E-3"><span class="coef">-0.00642</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_E9Q5K4_LPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_E9Q5K4.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0135813727"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="p61939_bncluster03 serpina7 p61939">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P61939_BNcluster03.html">P61939_BNcluster03</a></td>
+                  <td data-sort-value="Serpina7">
+                    <span class="gene-name">Serpina7</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P61939/entry" target="_blank" rel="noopener noreferrer" title="Open P61939 in UniProt">P61939</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-1.35813727E-2"><span class="coef">-0.01358</span></td>
+                  <td class="feature-count" data-value="3">3<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P61939_BNcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P61939.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0162600988"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q8vbx0_bpcluster02 asb13 q8vbx0">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8VBX0_BPcluster02.html">Q8VBX0_BPcluster02</a></td>
+                  <td data-sort-value="Asb13">
+                    <span class="gene-name">Asb13</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8VBX0/entry" target="_blank" rel="noopener noreferrer" title="Open Q8VBX0 in UniProt">Q8VBX0</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-1.6260098800000001E-2"><span class="coef">-0.01626</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8VBX0_BPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8VBX0.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.02316788"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q8r242_bncluster03 ctbs q8r242">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8R242_BNcluster03.html">Q8R242_BNcluster03</a></td>
+                  <td data-sort-value="Ctbs">
+                    <span class="gene-name">Ctbs</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8R242/entry" target="_blank" rel="noopener noreferrer" title="Open Q8R242 in UniProt">Q8R242</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-2.3167879999999998E-2"><span class="coef">-0.02317</span></td>
+                  <td class="feature-count" data-value="2">2<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8R242_BNcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8R242.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0263257783"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q9cw42_bncluster01 mtarc1 q9cw42">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9CW42_BNcluster01.html">Q9CW42_BNcluster01</a></td>
+                  <td data-sort-value="Mtarc1">
+                    <span class="gene-name">Mtarc1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9CW42/entry" target="_blank" rel="noopener noreferrer" title="Open Q9CW42 in UniProt">Q9CW42</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-2.6325778300000002E-2"><span class="coef">-0.02633</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9CW42_BNcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9CW42.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0264509977"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9qzz6_lpcluster05 dpt q9qzz6">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9QZZ6_LPcluster05.html">Q9QZZ6_LPcluster05</a></td>
+                  <td data-sort-value="Dpt">
+                    <span class="gene-name">Dpt</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9QZZ6/entry" target="_blank" rel="noopener noreferrer" title="Open Q9QZZ6 in UniProt">Q9QZZ6</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-2.6450997699999999E-2"><span class="coef">-0.02645</span></td>
+                  <td class="feature-count" data-value="3">3<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9QZZ6_LPcluster05.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9QZZ6.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.027082872"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="3"
+                  data-search="q8vcs0_bncluster05 pglyrp2 q8vcs0">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8VCS0_BNcluster05.html">Q8VCS0_BNcluster05</a></td>
+                  <td data-sort-value="Pglyrp2">
+                    <span class="gene-name">Pglyrp2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8VCS0/entry" target="_blank" rel="noopener noreferrer" title="Open Q8VCS0 in UniProt">Q8VCS0</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-2.7082872000000001E-2"><span class="coef">-0.02708</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(3)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8VCS0_BNcluster05.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8VCS0.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.032992045"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q91xc8_lpcluster04 dap q91xc8">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q91XC8_LPcluster04.html">Q91XC8_LPcluster04</a></td>
+                  <td data-sort-value="Dap">
+                    <span class="gene-name">Dap</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q91XC8/entry" target="_blank" rel="noopener noreferrer" title="Open Q91XC8 in UniProt">Q91XC8</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-3.2992044999999998E-2"><span class="coef">-0.03299</span></td>
+                  <td class="feature-count" data-value="9">9<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q91XC8_LPcluster04.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q91XC8.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.041180319"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9czs1_lpcluster03 aldh1b1 q9czs1">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9CZS1_LPcluster03.html">Q9CZS1_LPcluster03</a></td>
+                  <td data-sort-value="Aldh1b1">
+                    <span class="gene-name">Aldh1b1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9CZS1/entry" target="_blank" rel="noopener noreferrer" title="Open Q9CZS1 in UniProt">Q9CZS1</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-4.1180319E-2"><span class="coef">-0.04118</span></td>
+                  <td class="feature-count" data-value="8">8<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9CZS1_LPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9CZS1.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0428125"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q8bh79_bpcluster02 ano10 q8bh79">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8BH79_BPcluster02.html">Q8BH79_BPcluster02</a></td>
+                  <td data-sort-value="Ano10">
+                    <span class="gene-name">Ano10</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8BH79/entry" target="_blank" rel="noopener noreferrer" title="Open Q8BH79 in UniProt">Q8BH79</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-4.2812500000000003E-2"><span class="coef">-0.04281</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8BH79_BPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8BH79.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0454633508"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="1"
+                  data-search="q6zpj3_bncluster03 ube2o q6zpj3">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q6ZPJ3_BNcluster03.html">Q6ZPJ3_BNcluster03</a></td>
+                  <td data-sort-value="Ube2o">
+                    <span class="gene-name">Ube2o</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q6ZPJ3/entry" target="_blank" rel="noopener noreferrer" title="Open Q6ZPJ3 in UniProt">Q6ZPJ3</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-4.5463350800000003E-2"><span class="coef">-0.04546</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q6ZPJ3_BNcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q6ZPJ3.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0460941723"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="p17710_bpcluster04 hk1 p17710">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P17710_BPcluster04.html">P17710_BPcluster04</a></td>
+                  <td data-sort-value="Hk1">
+                    <span class="gene-name">Hk1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P17710/entry" target="_blank" rel="noopener noreferrer" title="Open P17710 in UniProt">P17710</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-4.60941723E-2"><span class="coef">-0.04609</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P17710_BPcluster04.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P17710.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.051413893"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9z0f7_lpcluster03 sncg q9z0f7">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9Z0F7_LPcluster03.html">Q9Z0F7_LPcluster03</a></td>
+                  <td data-sort-value="Sncg">
+                    <span class="gene-name">Sncg</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9Z0F7/entry" target="_blank" rel="noopener noreferrer" title="Open Q9Z0F7 in UniProt">Q9Z0F7</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-5.1413893000000002E-2"><span class="coef">-0.05141</span></td>
+                  <td class="feature-count" data-value="6">6<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9Z0F7_LPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9Z0F7.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.052267307"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="o55060_lpcluster03 tpmt o55060">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_O55060_LPcluster03.html">O55060_LPcluster03</a></td>
+                  <td data-sort-value="Tpmt">
+                    <span class="gene-name">Tpmt</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/O55060/entry" target="_blank" rel="noopener noreferrer" title="Open O55060 in UniProt">O55060</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-5.2267306999999999E-2"><span class="coef">-0.05227</span></td>
+                  <td class="feature-count" data-value="10">10<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_O55060_LPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_O55060.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.05335789"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="1"
+                  data-search="p53657_bncluster03 pklr p53657">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P53657_BNcluster03.html">P53657_BNcluster03</a></td>
+                  <td data-sort-value="Pklr">
+                    <span class="gene-name">Pklr</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P53657/entry" target="_blank" rel="noopener noreferrer" title="Open P53657 in UniProt">P53657</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-5.3357889999999998E-2"><span class="coef">-0.05336</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P53657_BNcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P53657.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.06713548"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="1"
+                  data-search="o09164_bncluster02 sod3 o09164">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_O09164_BNcluster02.html">O09164_BNcluster02</a></td>
+                  <td data-sort-value="Sod3">
+                    <span class="gene-name">Sod3</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/O09164/entry" target="_blank" rel="noopener noreferrer" title="Open O09164 in UniProt">O09164</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-6.7135479999999997E-2"><span class="coef">-0.06714</span></td>
+                  <td class="feature-count" data-value="9">9<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_O09164_BNcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_O09164.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.07283339"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="g3x8t9_bncluster05 serpina3n g3x8t9">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_G3X8T9_BNcluster05.html">G3X8T9_BNcluster05</a></td>
+                  <td data-sort-value="Serpina3n">
+                    <span class="gene-name">Serpina3n</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/G3X8T9/entry" target="_blank" rel="noopener noreferrer" title="Open G3X8T9 in UniProt">G3X8T9</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-7.2833389999999998E-2"><span class="coef">-0.07283</span></td>
+                  <td class="feature-count" data-value="7">7<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_G3X8T9_BNcluster05.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_G3X8T9.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0846824342"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q9dcl4_bncluster02 mettl15 q9dcl4">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9DCL4_BNcluster02.html">Q9DCL4_BNcluster02</a></td>
+                  <td data-sort-value="Mettl15">
+                    <span class="gene-name">Mettl15</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9DCL4/entry" target="_blank" rel="noopener noreferrer" title="Open Q9DCL4 in UniProt">Q9DCL4</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-8.4682434200000004E-2"><span class="coef">-0.08468</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9DCL4_BNcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9DCL4.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.088527461"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="p45376_bpcluster04 akr1b1 p45376">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P45376_BPcluster04.html">P45376_BPcluster04</a></td>
+                  <td data-sort-value="Akr1b1">
+                    <span class="gene-name">Akr1b1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P45376/entry" target="_blank" rel="noopener noreferrer" title="Open P45376 in UniProt">P45376</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-8.8527461000000002E-2"><span class="coef">-0.08853</span></td>
+                  <td class="feature-count" data-value="3">3<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P45376_BPcluster04.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P45376.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.09136366"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="3"
+                  data-search="p19221_bncluster01 f2 p19221">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P19221_BNcluster01.html">P19221_BNcluster01</a></td>
+                  <td data-sort-value="F2">
+                    <span class="gene-name">F2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P19221/entry" target="_blank" rel="noopener noreferrer" title="Open P19221 in UniProt">P19221</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-9.1363659999999999E-2"><span class="coef">-0.09136</span></td>
+                  <td class="feature-count" data-value="8">8<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(3)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P19221_BNcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P19221.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.092431702"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="1"
+                  data-search="o35566_bncluster02 cd151 o35566">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_O35566_BNcluster02.html">O35566_BNcluster02</a></td>
+                  <td data-sort-value="Cd151">
+                    <span class="gene-name">Cd151</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/O35566/entry" target="_blank" rel="noopener noreferrer" title="Open O35566 in UniProt">O35566</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-9.2431702000000004E-2"><span class="coef">-0.09243</span></td>
+                  <td class="feature-count" data-value="3">3<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_O35566_BNcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_O35566.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.0943827491"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="p48036_bpcluster07 anxa5 p48036">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P48036_BPcluster07.html">P48036_BPcluster07</a></td>
+                  <td data-sort-value="Anxa5">
+                    <span class="gene-name">Anxa5</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P48036/entry" target="_blank" rel="noopener noreferrer" title="Open P48036 in UniProt">P48036</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-9.4382749099999996E-2"><span class="coef">-0.09438</span></td>
+                  <td class="feature-count" data-value="8">8<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P48036_BPcluster07.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P48036.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.1012745459"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="o88947_bpcluster02 f10 o88947">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_O88947_BPcluster02.html">O88947_BPcluster02</a></td>
+                  <td data-sort-value="F10">
+                    <span class="gene-name">F10</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/O88947/entry" target="_blank" rel="noopener noreferrer" title="Open O88947 in UniProt">O88947</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-0.1012745459"><span class="coef">-0.10127</span></td>
+                  <td class="feature-count" data-value="6">6<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_O88947_BPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_O88947.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.10179892"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="p39655_bpcluster05 alox12 p39655">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P39655_BPcluster05.html">P39655_BPcluster05</a></td>
+                  <td data-sort-value="Alox12">
+                    <span class="gene-name">Alox12</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P39655/entry" target="_blank" rel="noopener noreferrer" title="Open P39655 in UniProt">P39655</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-0.10179892"><span class="coef">-0.10180</span></td>
+                  <td class="feature-count" data-value="3">3<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P39655_BPcluster05.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P39655.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.1093572409"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="1"
+                  data-search="b2rvy9_bncluster01 tmem182 b2rvy9">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_B2RVY9_BNcluster01.html">B2RVY9_BNcluster01</a></td>
+                  <td data-sort-value="Tmem182">
+                    <span class="gene-name">Tmem182</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/B2RVY9/entry" target="_blank" rel="noopener noreferrer" title="Open B2RVY9 in UniProt">B2RVY9</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.1093572409"><span class="coef">-0.10936</span></td>
+                  <td class="feature-count" data-value="2">2<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_B2RVY9_BNcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_B2RVY9.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.1209386383"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="p99025_lpcluster02 gchfr p99025">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P99025_LPcluster02.html">P99025_LPcluster02</a></td>
+                  <td data-sort-value="Gchfr">
+                    <span class="gene-name">Gchfr</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P99025/entry" target="_blank" rel="noopener noreferrer" title="Open P99025 in UniProt">P99025</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-0.1209386383"><span class="coef">-0.12094</span></td>
+                  <td class="feature-count" data-value="8">8<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P99025_LPcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P99025.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.1228346224"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q9cqa9_bncluster03 ntpcr q9cqa9">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9CQA9_BNcluster03.html">Q9CQA9_BNcluster03</a></td>
+                  <td data-sort-value="Ntpcr">
+                    <span class="gene-name">Ntpcr</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9CQA9/entry" target="_blank" rel="noopener noreferrer" title="Open Q9CQA9 in UniProt">Q9CQA9</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.1228346224"><span class="coef">-0.12283</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9CQA9_BNcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9CQA9.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.13824656"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="3"
+                  data-search="q8bh79_bncluster01 ano10 q8bh79">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8BH79_BNcluster01.html">Q8BH79_BNcluster01</a></td>
+                  <td data-sort-value="Ano10">
+                    <span class="gene-name">Ano10</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8BH79/entry" target="_blank" rel="noopener noreferrer" title="Open Q8BH79 in UniProt">Q8BH79</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.13824655999999999"><span class="coef">-0.13825</span></td>
+                  <td class="feature-count" data-value="6">6<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(3)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8BH79_BNcluster01.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8BH79.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.14068193"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="q60597-3_lpcluster03 ogdh q60597-3">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q60597-3_LPcluster03.html">Q60597-3_LPcluster03</a></td>
+                  <td data-sort-value="Ogdh">
+                    <span class="gene-name">Ogdh</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q60597-3/entry" target="_blank" rel="noopener noreferrer" title="Open Q60597-3 in UniProt">Q60597-3</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-0.14068193000000001"><span class="coef">-0.14068</span></td>
+                  <td class="feature-count" data-value="15">15<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q60597-3_LPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q60597-3.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.14210746"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q9dcn2_bncluster07 cyb5r3 q9dcn2">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9DCN2_BNcluster07.html">Q9DCN2_BNcluster07</a></td>
+                  <td data-sort-value="Cyb5r3">
+                    <span class="gene-name">Cyb5r3</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9DCN2/entry" target="_blank" rel="noopener noreferrer" title="Open Q9DCN2 in UniProt">Q9DCN2</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.14210745999999999"><span class="coef">-0.14211</span></td>
+                  <td class="feature-count" data-value="10">10<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9DCN2_BNcluster07.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9DCN2.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.1482931714"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="p17710_bncluster08 hk1 p17710">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P17710_BNcluster08.html">P17710_BNcluster08</a></td>
+                  <td data-sort-value="Hk1">
+                    <span class="gene-name">Hk1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P17710/entry" target="_blank" rel="noopener noreferrer" title="Open P17710 in UniProt">P17710</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.14829317140000001"><span class="coef">-0.14829</span></td>
+                  <td class="feature-count" data-value="12">12<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P17710_BNcluster08.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P17710.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.159647622"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q3ude2_bncluster04 ttll12 q3ude2">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q3UDE2_BNcluster04.html">Q3UDE2_BNcluster04</a></td>
+                  <td data-sort-value="Ttll12">
+                    <span class="gene-name">Ttll12</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q3UDE2/entry" target="_blank" rel="noopener noreferrer" title="Open Q3UDE2 in UniProt">Q3UDE2</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.15964762199999999"><span class="coef">-0.15965</span></td>
+                  <td class="feature-count" data-value="6">6<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q3UDE2_BNcluster04.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q3UDE2.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.1602399679"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="p50294_bpcluster06 nat1 p50294">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P50294_BPcluster06.html">P50294_BPcluster06</a></td>
+                  <td data-sort-value="Nat1">
+                    <span class="gene-name">Nat1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P50294/entry" target="_blank" rel="noopener noreferrer" title="Open P50294 in UniProt">P50294</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-0.1602399679"><span class="coef">-0.16024</span></td>
+                  <td class="feature-count" data-value="6">6<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P50294_BPcluster06.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P50294.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.16049363"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="o88947_bncluster02 f10 o88947">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_O88947_BNcluster02.html">O88947_BNcluster02</a></td>
+                  <td data-sort-value="F10">
+                    <span class="gene-name">F10</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/O88947/entry" target="_blank" rel="noopener noreferrer" title="Open O88947 in UniProt">O88947</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.16049363"><span class="coef">-0.16049</span></td>
+                  <td class="feature-count" data-value="11">11<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_O88947_BNcluster02.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_O88947.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.1627412514"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="1"
+                  data-search="q9cqa9_bpcluster03 ntpcr q9cqa9">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9CQA9_BPcluster03.html">Q9CQA9_BPcluster03</a></td>
+                  <td data-sort-value="Ntpcr">
+                    <span class="gene-name">Ntpcr</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9CQA9/entry" target="_blank" rel="noopener noreferrer" title="Open Q9CQA9 in UniProt">Q9CQA9</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-0.16274125140000001"><span class="coef">-0.16274</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9CQA9_BPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9CQA9.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.18509616"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="3"
+                  data-search="q05921_bncluster09 rnasel q05921">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q05921_BNcluster09.html">Q05921_BNcluster09</a></td>
+                  <td data-sort-value="Rnasel">
+                    <span class="gene-name">Rnasel</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q05921/entry" target="_blank" rel="noopener noreferrer" title="Open Q05921 in UniProt">Q05921</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.18509616000000001"><span class="coef">-0.18510</span></td>
+                  <td class="feature-count" data-value="10">10<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(3)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q05921_BNcluster09.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q05921.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.207313045"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-metabolites="3"
+                  data-search="q5xpi3-2_bpcluster12 rnf123 q5xpi3-2">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q5XPI3-2_BPcluster12.html">Q5XPI3-2_BPcluster12</a></td>
+                  <td data-sort-value="Rnf123">
+                    <span class="gene-name">Rnf123</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q5XPI3-2/entry" target="_blank" rel="noopener noreferrer" title="Open Q5XPI3-2 in UniProt">Q5XPI3-2</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-0.207313045"><span class="coef">-0.20731</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(3)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q5XPI3-2_BPcluster12.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q5XPI3-2.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.2124402194"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q8vdi7_bncluster04 ubac1 q8vdi7">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q8VDI7_BNcluster04.html">Q8VDI7_BNcluster04</a></td>
+                  <td data-sort-value="Ubac1">
+                    <span class="gene-name">Ubac1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8VDI7/entry" target="_blank" rel="noopener noreferrer" title="Open Q8VDI7 in UniProt">Q8VDI7</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.21244021939999999"><span class="coef">-0.21244</span></td>
+                  <td class="feature-count" data-value="4">4<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8VDI7_BNcluster04.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8VDI7.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.2162006778"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="p50294_bncluster03 nat1 p50294">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_P50294_BNcluster03.html">P50294_BNcluster03</a></td>
+                  <td data-sort-value="Nat1">
+                    <span class="gene-name">Nat1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P50294/entry" target="_blank" rel="noopener noreferrer" title="Open P50294 in UniProt">P50294</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.21620067779999999"><span class="coef">-0.21620</span></td>
+                  <td class="feature-count" data-value="10">10<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P50294_BNcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P50294.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.22268837"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="1"
+                  data-search="q9d711_bncluster08 pir q9d711">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9D711_BNcluster08.html">Q9D711_BNcluster08</a></td>
+                  <td data-sort-value="Pir">
+                    <span class="gene-name">Pir</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9D711/entry" target="_blank" rel="noopener noreferrer" title="Open Q9D711 in UniProt">Q9D711</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.22268837"><span class="coef">-0.22269</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9D711_BNcluster08.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9D711.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.223770134"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="2"
+                  data-search="q99kp3_lpcluster03 cryl1 q99kp3">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q99KP3_LPcluster03.html">Q99KP3_LPcluster03</a></td>
+                  <td data-sort-value="Cryl1">
+                    <span class="gene-name">Cryl1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q99KP3/entry" target="_blank" rel="noopener noreferrer" title="Open Q99KP3 in UniProt">Q99KP3</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-0.22377013400000001"><span class="coef">-0.22377</span></td>
+                  <td class="feature-count" data-value="15">15<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q99KP3_LPcluster03.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q99KP3.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr
+                  data-coefficient="-0.230446906"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-metabolites="4"
+                  data-search="q91zp3_lpcluster09 lpin1 q91zp3">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q91ZP3_LPcluster09.html">Q91ZP3_LPcluster09</a></td>
+                  <td data-sort-value="Lpin1">
+                    <span class="gene-name">Lpin1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q91ZP3/entry" target="_blank" rel="noopener noreferrer" title="Open Q91ZP3 in UniProt">Q91ZP3</a>)</span>
+                  </td>
+                  <td data-sort-value="Liver">Liver</td>
+                  <td class="nowrap" data-sort-value="ESI+">ESI+</td>
+                  <td class="coef-cell" data-value="-0.23044690600000001"><span class="coef">-0.23045</span></td>
+                  <td class="feature-count" data-value="34">34<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(4)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q91ZP3_LPcluster09.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q91ZP3.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr class="is-strong"
+                  data-coefficient="-0.3386193"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="1"
+                  data-search="q9dcn2_bncluster08 cyb5r3 q9dcn2">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q9DCN2_BNcluster08.html">Q9DCN2_BNcluster08</a></td>
+                  <td data-sort-value="Cyb5r3">
+                    <span class="gene-name">Cyb5r3</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9DCN2/entry" target="_blank" rel="noopener noreferrer" title="Open Q9DCN2 in UniProt">Q9DCN2</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.33861930000000001"><span class="coef" title="Strong correlation">-0.33862</span></td>
+                  <td class="feature-count" data-value="1">1<span class="metabolite-count">(1)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9DCN2_BNcluster08.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9DCN2.html">[protein]</a>
+                  </td>
+                </tr>
+                <tr class="is-strong"
+                  data-coefficient="-0.51109075"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-metabolites="2"
+                  data-search="q5xpi3-2_bncluster09 rnf123 q5xpi3-2">
+                  <td><a class="cluster-link" href="../Cl/UnCLAMP_Q5XPI3-2_BNcluster09.html">Q5XPI3-2_BNcluster09</a></td>
+                  <td data-sort-value="Rnf123">
+                    <span class="gene-name">Rnf123</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q5XPI3-2/entry" target="_blank" rel="noopener noreferrer" title="Open Q5XPI3-2 in UniProt">Q5XPI3-2</a>)</span>
+                  </td>
+                  <td data-sort-value="Brown adipose tissue">Brown adipose tissue</td>
+                  <td class="nowrap" data-sort-value="ESI−">ESI−</td>
+                  <td class="coef-cell" data-value="-0.51109075000000004"><span class="coef" title="Strong correlation">-0.51109</span></td>
+                  <td class="feature-count" data-value="5">5<span class="metabolite-count is-flagged" title="This cluster contains more than one annotated metabolite, so the coefficient might not be specific to this metabolite. Open the cluster page to see which features carry which annotation.">(2)</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q5XPI3-2_BNcluster09.html">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q5XPI3-2.html">[protein]</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-note">Default order: peak coefficient, high to low. Scroll to view all clusters.</div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="info-box">
+      <div class="info-icon" aria-hidden="true">i</div>
+      <div>
+        <strong>Explore related information</strong>
+        <p>Open <em>[cluster]</em> to review the individual mass features, annotations, intensities and coefficients behind a correlation, or <em>[protein]</em> to review the other metabolite clusters associated with that protein. In the Features column, the first number is the mass features in the cluster and the number in parentheses is the annotated metabolites it contains; where that is more than one, the coefficient might not be specific to this metabolite.</p>
+      </div>
+    </aside>
+
+    <!-- Developer-only identifier: intentionally visually hidden on the page. -->
+    <div class="developer-id" aria-hidden="true" data-metabolite="L-Glutamic acid">Metabolite: L-Glutamic acid</div>
+  </main>
+
+  <script>
+(() => {
+  /* Strong-correlation thresholds for this dataset. Change these two numbers to
+     retune highlighting; the table pills and the Correlation filter read them. */
+  const POS_THRESHOLD = 0.257;
+  const NEG_THRESHOLD = -0.255;
+
+  const isStrong = (v) => v > POS_THRESHOLD || v < NEG_THRESHOLD;
+
+  document.querySelectorAll('.bar-row[data-coef]').forEach((row) => {
+    row.classList.toggle('is-strong', isStrong(Number(row.dataset.coef)));
+  });
+
+  const table = document.querySelector('#cluster-table');
+  if (!table) return;
+  const tbody = table.querySelector('tbody');
+  const buttons = table.querySelectorAll('.sort-button');
+  const search = document.querySelector('#table-search');
+  const tissue = document.querySelector('#tissue-filter');
+  const mode = document.querySelector('#mode-filter');
+  const strength = document.querySelector('#strength-filter');
+  const count = document.querySelector('#shown-count');
+  // The generated table is initially sorted by peak coefficient, high to low.
+  let state = { column: 4, ascending: false };
+
+  tbody.querySelectorAll('tr[data-coefficient]').forEach((tr) => {
+    const strong = isStrong(Number(tr.dataset.coefficient));
+    tr.classList.toggle('is-strong', strong);
+    const coef = tr.querySelector('.coef');
+    if (coef) {
+      if (strong) {
+        coef.title = 'Strong correlation';
+        coef.setAttribute('aria-label', coef.textContent.trim() + ' \u2014 strong correlation');
+      } else {
+        coef.removeAttribute('title');
+        coef.removeAttribute('aria-label');
+      }
+    }
+  });
+
+  function applyFilter() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    Array.from(tbody.rows).forEach((row) => {
+      const okQ = !q || row.dataset.search.includes(q);
+      const okT = !tissue.value || row.dataset.tissue === tissue.value;
+      const okM = !mode.value || row.dataset.mode === mode.value;
+      const okS = strength.value === 'all' || row.classList.contains('is-strong');
+      const show = okQ && okT && okM && okS;
+      row.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    if (count) count.textContent = 'Showing ' + shown + ' of ' + tbody.rows.length;
+  }
+
+  [search, tissue, mode, strength].forEach((el) =>
+    el && el.addEventListener(el === search ? 'input' : 'change', applyFilter));
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const th = button.closest('th');
+      const column = Array.from(th.parentElement.children).indexOf(th);
+      const type = button.dataset.sort;
+      const ascending = state.column === column ? !state.ascending : true;
+      state = { column, ascending };
+
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a, b) => {
+        const ac = a.children[column], bc = b.children[column];
+        const av = ac.dataset.value ?? ac.dataset.sortValue ?? ac.textContent.trim();
+        const bv = bc.dataset.value ?? bc.dataset.sortValue ?? bc.textContent.trim();
+        const cmp = type === 'number' ? Number(av) - Number(bv)
+                                      : av.localeCompare(bv, undefined, { numeric: true, sensitivity: 'base' });
+        return ascending ? cmp : -cmp;
+      });
+      rows.forEach((r) => tbody.appendChild(r));
+
+      buttons.forEach((b) => {
+        b.closest('th').setAttribute('aria-sort', 'none');
+        const icon = b.querySelector('.arrow');
+        if (icon) icon.textContent = '\u2195';
+      });
+      th.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+      const icon = button.querySelector('.arrow');
+      if (icon) icon.textContent = ascending ? '\u2191' : '\u2193';
+      applyFilter();
+    });
+  });
+
+  applyFilter();
+})();
+  </script>
+</body>
+</html>

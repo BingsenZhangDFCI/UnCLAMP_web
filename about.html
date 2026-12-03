@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About | UnCLAMP</title>
+  <meta name="description" content="About UnCLAMP: how metabolite mass features and proteins were linked, how to read a coefficient, what a correlation cluster is, and what the resource can and cannot tell you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600;700&display=swap">
+  <style>
+:root {
+  color-scheme: light;
+
+  --ink:        #0a2234;
+  --ink-soft:   #47637b;
+  --ink-faint:  #6f8699;
+  --page:       #f3f8fc;
+  --surface:    #ffffff;
+  --tint:       #ecf5fb;
+  --tint-deep:  #dcecf7;
+
+  --blue-800: #083c68;
+  --blue-700: #0b5c9c;
+  --blue-600: #1276bf;
+  --blue-500: #2a96d6;
+  --blue-300: #8ec8e8;
+
+  --line:       #d3e4f0;
+  --line-firm:  #a9cde6;
+
+  /* the four page types, as used across the site */
+  --mf:   #0b5c9c;
+  --cl:   #a04f10;
+  --pro:  #136b39;
+  --met:  #6b3f8a;
+
+  --radius-card: 14px;
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 20px); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--blue-700); text-underline-offset: 2px; }
+a:hover { color: var(--blue-800); }
+:focus-visible { outline: 2px solid var(--blue-700); outline-offset: 2px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Header ---------- */
+
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+
+.header-inner {
+  max-width: 1240px; margin: 0 auto; padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+}
+
+.brand { display: block; text-decoration: none; color: var(--ink); min-width: 0; }
+.brand-name { display: block; font-size: 28px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
+.brand-name b { color: var(--blue-600); font-weight: 700; }
+.brand-expansion {
+  display: block; margin-top: 3px; font-size: 12.5px; font-weight: 450;
+  color: var(--ink-soft); white-space: nowrap;
+}
+
+.main-nav { display: flex; gap: 26px; font-size: 15px; flex: 0 0 auto; }
+.main-nav a {
+  color: var(--ink-soft); text-decoration: none; font-weight: 500;
+  padding: 4px 0; border-bottom: 2px solid transparent;
+}
+.main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--blue-700); border-bottom-color: var(--blue-500); }
+
+/* ---------- Page frame ---------- */
+
+.page-shell { max-width: 1240px; margin: 0 auto; padding: 20px 28px 64px; }
+
+.breadcrumb {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  color: var(--ink-faint); font-size: 14px; margin-bottom: 16px;
+}
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+.breadcrumb a:hover { color: var(--blue-700); text-decoration: underline; }
+.breadcrumb .sep { color: var(--blue-300); }
+
+.about-head {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue-600);
+  border-radius: var(--radius-card);
+  padding: 24px 28px 26px;
+  margin-bottom: 18px;
+}
+
+.about-head .kicker { font-size: 14px; color: var(--ink-soft); margin: 0 0 6px; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.about-head .standfirst { margin: 12px 0 0; font-size: 17.5px; color: var(--ink-soft); max-width: 72ch; }
+
+/* ---------- Two columns: contents beside the text ---------- */
+
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 22px; align-items: start; }
+
+.toc {
+  position: sticky; top: 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
+  padding: 14px 16px 16px; font-size: 14px;
+}
+.toc h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+.toc a {
+  display: block; padding: 4px 8px; border-radius: 6px;
+  color: var(--ink); text-decoration: none; line-height: 1.35;
+}
+.toc a:hover { background: var(--tint); color: var(--blue-800); }
+
+/* ---------- Sections ---------- */
+
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-card); margin-bottom: 18px; overflow: hidden;
+}
+
+.panel > h2 {
+  margin: 0; padding: 14px 24px;
+  font-size: 20px; font-weight: 600; letter-spacing: -0.015em;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(0deg, var(--tint) 0%, #f7fbfe 100%);
+}
+
+.panel-body { padding: 18px 24px 22px; }
+.panel-body > :first-child { margin-top: 0; }
+.panel-body > :last-child { margin-bottom: 0; }
+.panel-body p, .panel-body li { max-width: 78ch; }
+.panel-body p { margin: 0 0 14px; }
+
+h3 { margin: 22px 0 8px; font-size: 16.5px; font-weight: 600; }
+
+code, .mono { font-family: var(--mono); font-size: 0.92em; }
+code {
+  background: var(--tint); border: 1px solid var(--line);
+  border-radius: 4px; padding: 0.5px 5px;
+}
+
+.panel-body ul { margin: 0 0 14px; padding-left: 20px; }
+.panel-body li { margin-bottom: 6px; }
+
+dl.terms { margin: 0; display: grid; gap: 14px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-soft); max-width: 78ch; }
+
+.formula {
+  display: block; margin: 14px 0; padding: 14px 18px;
+  background: var(--tint); border-left: 3px solid var(--blue-500); border-radius: 0 7px 7px 0;
+  font-family: var(--mono); font-size: 15px; color: var(--blue-800);
+}
+.formula .where { display: block; margin-top: 7px; font-family: var(--sans); font-size: 13.5px; color: var(--ink-soft); }
+
+/* page-type guide */
+.types { display: grid; gap: 10px; margin: 0; }
+.type {
+  display: grid; grid-template-columns: 136px 1fr; gap: 14px;
+  padding: 12px 14px; border: 1px solid var(--line);
+  border-left: 4px solid var(--c); border-radius: 8px; background: #fcfeff;
+}
+.type .name { font-weight: 600; color: var(--c); }
+.type .what { color: var(--ink-soft); font-size: 14.5px; }
+.type .what b { color: var(--ink); font-weight: 600; }
+
+table.ref { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 0 0 14px; }
+table.ref th, table.ref td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+table.ref th { font-weight: 600; color: var(--blue-800); background: var(--tint-deep); white-space: nowrap; }
+table.ref td.code { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
+table.ref td.num { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+table.ref th.num { text-align: right; }
+table.ref caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: 13.5px; color: var(--ink-soft); }
+
+.note {
+  background: var(--tint); border: 1px solid var(--line-firm); border-left: 3px solid var(--blue-500);
+  border-radius: 0 7px 7px 0; padding: 13px 16px; margin: 0 0 14px; font-size: 14.5px;
+}
+.note p { margin: 0; }
+
+.site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-size: 13.5px; }
+.footer-inner { max-width: 1240px; margin: 0 auto; padding: 18px 28px 26px; }
+.footer-inner p { margin: 0; }
+
+@media (max-width: 1040px) { .brand-expansion { display: none; } }
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .toc { position: static; order: -1; }
+}
+@media (max-width: 560px) {
+  .header-inner { padding: 12px 16px; flex-wrap: wrap; gap: 12px; }
+  .page-shell { padding: 16px 14px 40px; }
+  .brand-name { font-size: 24px; }
+  .main-nav { gap: 18px; font-size: 14px; }
+  .about-head { padding: 20px 18px; }
+  .panel > h2 { padding: 13px 18px; font-size: 18px; }
+  .panel-body { padding: 16px 18px 18px; }
+  .type { grid-template-columns: 1fr; gap: 4px; }
+  .footer-inner { padding: 16px 16px 22px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="UnCLAMP home">
+        <span class="brand-name">Un<b>CLAMP</b></span>
+        <span class="brand-expansion">Untargeted Covariation-based Learning of Associations between Metabolites and Proteins</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <strong>About</strong>
+    </nav>
+
+    <section class="about-head">
+      <p class="kicker">About</p>
+      <h1>What is UnCLAMP?</h1>
+      <p class="standfirst"><b>Un</b>targeted <b>C</b>ovariation-based <b>L</b>earning of <b>A</b>ssociations between
+        <b>M</b>etabolites and <b>P</b>roteins. UnCLAMP applies machine learning to untargeted metabolomics and
+        proteomics to nominate functional relationships from natural abundance covariation, without requiring prior
+        metabolite identification. Across liver and brown adipose tissue from 163 Diversity Outbred mice, UnCLAMP
+        nominates 37,953 protein&#8211;feature associations for thousands of metabolite features.</p>
+    </section>
+
+    <div class="about-grid">
+      <div>
+
+        <section class="panel" id="what">
+          <h2>The idea</h2>
+          <div class="panel-body">
+            <p>Genetically diverse individuals vary from one another in both their metabolite and their protein
+              abundances. We previously developed metabolite&#8211;protein covariation architecture (MPCA), which
+              recapitulated enzyme&#8211;metabolite, transporter and pathway relationships, nominated thousands of
+              previously undescribed ones, and led to the discovery of a protein (LRRC58) that controls cysteine
+              catabolism (<a href="https://doi.org/10.1038/s41586-025-09535-5" target="_blank" rel="noopener noreferrer">Xiao
+              et al., <i>Nature</i> 2025</a>).</p>
+            <p>MPCA analysis was restricted to metabolites identified using a chemical standard library of 285
+              metabolites, which excludes
+              the unannotated features that make up most of a metabolomics dataset. Mass spectrometry detects
+              thousands of small-molecule features in a biological sample, and much of that chemical diversity is
+              both structurally undefined and disconnected from known metabolic pathways. Chemical identity alone
+              does not establish how a metabolite is produced, consumed or regulated; conversely, many documented
+              enzymatic activities remain unassigned to a protein sequence. UnCLAMP extends covariation analysis from
+              a curated metabolite panel to the entire untargeted m/z space, without requiring prior chemical
+              identification. Integrating metabolite features with parallel proteomics spanning 11,868 proteins
+              yields 37,953 protein&#8211;feature associations, over an order of magnitude more than MPCA. By placing
+              unidentified features in protein-defined biological contexts, UnCLAMP provides a basis for systematic
+              nomination of metabolite classes and their regulators.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="coefficients">
+          <h2>Coefficients</h2>
+          <div class="panel-body">
+            <p>For each metabolite mass feature, protein abundances were used as predictors of the feature's
+              abundance in a LASSO regression, fitted separately for each tissue and ionization mode. A
+              <b>positive coefficient</b> means the metabolite feature is higher in mice where that protein is
+              higher. A <b>negative coefficient</b> means the opposite.</p>
+            <h3 id="strong">Strong correlations</h3>
+            <p>Coefficients above <b>0.257</b> or below <b>&#8722;0.255</b> are marked as strong correlations across
+              the site. 
+              The thresholds are set at three median absolute deviations (3&#160;&#215;&#160;MAD) from
+              the median of the coefficient distribution.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="features">
+          <h2>Mass features and annotations</h2>
+          <div class="panel-body">
+            <p>The instrument that aquires untargeted metabolomics data does not directly assign metabolite names. Instead, it measures <b>mass features</b>: peaks
+              defined by a mass-to-charge ratio (m/z) and a retention time, each with an abundance in every sample. A
+              feature key such as <code>MassFeature80_BN</code> names one such peak in one tissue and one ion mode.</p>
+            <p>Annotation is a separate step that characterize a feature to assign a chemical idenity. Most
+              features in this site are unannotated, and only high-confidence identifications are included. An unannotated feature is not a failed measurement &#8212; its
+              covariations with proteins are real signals as the annotated metabolites.</p>
+
+            <h3>Working out what an unknown feature might be</h3>
+            <p>The data aquired in this resource are in high mass resolution, so the chemical formula can often been unambigiously assigned based on a feature's m/z and isotope patterns. Please refer to our publication (Zhang et al. bioRxiv 2026) for the distribution of mass error over m/z (Figure S2) and a list of chemical formula assigned by Compound Discoverer (Thermo Fisher, version 3.5) with considerations of common adducts and isotope patterns (Supplementary Table 2). Alternatively, a molecular formula finder such as
+              <a href="https://www.chemcalc.org/mf-finder" target="_blank" rel="noopener noreferrer">ChemCalc</a>
+              will return the elemental compositions consistent with the mass, which is usually the first useful
+              step on an unknown. To further assign the chemical identiy of a metabolite, understanding of ion adduct formation, MS2 fragmentation, and use of authentic standards are required describled as follows. </p>
+
+            <h3>Adducts, isotopologues and in-source losses</h3>
+            <p>One metabolite usually produces several features. The same molecule is detected as different ions, as
+              its natural heavy isotopes, and as fragments formed in the source, all eluting at the same retention
+              time. Fifteen common forms were considered here. Adduct m/z is given relative to the neutral
+              monoisotopic mass <i>M</i>:</p>
+            <table class="ref">
+              <thead><tr><th>Ion</th><th>Mode</th><th class="num">m/z</th></tr></thead>
+              <tbody>
+                <tr><td class="code">[M&#8722;H]&#8722;</td><td>ESI&#8722;</td><td class="num">M &#8722; 1.00728</td></tr>
+                <tr><td class="code">[M+Cl]&#8722;</td><td>ESI&#8722;</td><td class="num">M + 34.96940</td></tr>
+                <tr><td class="code">[M+CH<sub>3</sub>COO]&#8722;</td><td>ESI&#8722;</td><td class="num">M + 59.01385</td></tr>
+                <tr><td class="code">[2M&#8722;H]&#8722;</td><td>ESI&#8722;</td><td class="num">2M &#8722; 1.00728</td></tr>
+                <tr><td class="code">[M+H]+</td><td>ESI+</td><td class="num">M + 1.00728</td></tr>
+                <tr><td class="code">[M+Na]+</td><td>ESI+</td><td class="num">M + 22.98922</td></tr>
+                <tr><td class="code">[M+NH<sub>4</sub>]+</td><td>ESI+</td><td class="num">M + 18.03383</td></tr>
+                <tr><td class="code">[2M+H]+</td><td>ESI+</td><td class="num">2M + 1.00728</td></tr>
+              </tbody>
+            </table>
+            <p>Isotopologues and in-source losses shift the m/z of whichever ion they are derived from, so these
+              differences apply on top of the adduct above:</p>
+            <table class="ref">
+              <thead><tr><th>Form</th><th>Mode</th><th class="num">m/z shift</th></tr></thead>
+              <tbody>
+                <tr><td class="code"><sup>13</sup>C</td><td>both</td><td class="num">+1.00335</td></tr>
+                <tr><td class="code"><sup>13</sup>C<sub>2</sub></td><td>both</td><td class="num">+2.00671</td></tr>
+                <tr><td class="code"><sup>15</sup>N</td><td>both</td><td class="num">+0.99703</td></tr>
+                <tr><td class="code"><sup>15</sup>N and <sup>13</sup>C</td><td>both</td><td class="num">+2.00039</td></tr>
+                <tr><td class="code"><sup>34</sup>S</td><td>both</td><td class="num">+1.99580</td></tr>
+                <tr><td class="code"><sup>18</sup>O</td><td>both</td><td class="num">+2.00425</td></tr>
+                <tr><td class="code">loss of H<sub>2</sub>O</td><td>both</td><td class="num">&#8722;18.01056</td></tr>
+                <tr><td class="code">loss of NH<sub>3</sub></td><td>ESI+</td><td class="num">&#8722;17.02655</td></tr>
+              </tbody>
+            </table>
+            <p>A pair of features differing by exactly one of these numbers at the same retention time is good
+              evidence that they are the same molecule seen twice. This is also what the correlation clusters below
+              are built on.</p>
+
+            <h3>MS2 evidence</h3>
+            <p>Raw MS1&#8211;MS2 data of pooled tissue extracts from the Diversity Outbred mice are available in the
+              MassIVE database under accession number <b>MSV000103746</b> (password: MPCA2). If a spectrum was
+              captured for a feature, it can be found there using the feature's m/z and retention time.</p>
+
+            <h3>How far to trust an annotation</h3>
+            <p>An annotation is a name attached to a peak, and confirming a structure takes validation against a
+              standard. Some identifications in this dataset are also ambiguous between isomers, which accurate mass
+              alone cannot separate. Metabolite identification confidence is reported per annotation in
+              Supplementary Table 2 of Zhang et al., bioRxiv (2026); consult it before treating a name here as
+              settled.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="clusters">
+          <h2>Correlation clusters</h2>
+          <div class="panel-body">
+            <p>Because one metabolite generates several mass features, the broader feature space brings redundancy as well as helpful information for gaining correlation confidence. Isotopologues, adducts and in-source
+              fragments of the same parent metabolite, appearing within a narrow retention time window, track the
+              abundance of the molecular ion feature closely, and modelling them independently recovers concordant
+              leading protein predictors. Agreement across related ions therefore provides an internal measure of
+              support for a protein&#8211;metabolite association.</p>
+            <p>To reduce redundant associations and make that collective evidence assessable, features predicted by
+              the same protein were grouped by chromatographic retention time, separately within each tissue and
+              ionization mode. This reduced 37,953 protein&#8211;feature associations to 17,299
+              protein&#8211;cluster associations, indicating that roughly half of the raw associations reflected
+              repeated detection of the same metabolite species. Most clusters (66%) still contain a single mass
+              feature, including many associations involving low-intensity metabolites whose minor ions could not be
+              quantified reliably enough to model.</p>
+            <p>A <b>correlation cluster</b> therefore belongs to one protein, in one tissue, in one ion mode, and
+              collects the mass features associated with that protein there.</p>
+            <p>Cluster names encode all of that: <code>P60334_BNcluster06</code> is the sixth cluster for UniProt
+              accession P60334 in brown adipose tissue, negative mode. The cluster page lists every feature in the
+              group with its m/z, retention time, mean intensity and coefficient, so you can judge whether the group
+              looks like one compound or several.</p>
+            <p>The <b>peak coefficient</b> quoted for a cluster on the protein and metabolite pages is the largest
+              coefficient among its features &#8212; the strongest single association in the group.</p>
+            <h3>Tissue and ion mode codes</h3>
+            <table class="ref">
+              <thead><tr><th>Code</th><th>Tissue</th><th>Ion mode</th></tr></thead>
+              <tbody>
+                <tr><td class="code">BN</td><td>Brown adipose tissue</td><td>ESI&#8722;</td></tr>
+                <tr><td class="code">BP</td><td>Brown adipose tissue</td><td>ESI+</td></tr>
+                <tr><td class="code">LN</td><td>Liver</td><td>ESI&#8722;</td></tr>
+                <tr><td class="code">LP</td><td>Liver</td><td>ESI+</td></tr>
+              </tbody>
+            </table>
+            <p>The same two letters end every feature key and every cluster name, so
+              <code>MassFeature80_BN</code> and <code>P60334_BNcluster06</code> are both from negative-mode brown
+              adipose tissue.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="specificity">
+          <h2>Predictor specificity (N_eff)</h2>
+          <div class="panel-body">
+            <p>Some proteins mostly covary with one metabolite, or with structurally similar metabolite classes.
+              Others covary with many metabolite mass feature clusters at once. Protein pages report this as
+              <b>N_eff</b>, the effective number of correlated clusters.</p>
+            <p>For a given protein, each of its clusters contributes a share of the total: the sum of the absolute
+              coefficients of that cluster's features, divided by the sum of the absolute coefficients across all of
+              the protein's clusters. N_eff is the inverse Simpson index of those shares:</p>
+            <p class="formula">N_eff = 1 / &#931;<sub>i=1..k</sub> p<sub>i</sub><sup>2</sup>
+              <span class="where">where <i>k</i> is the number of clusters associated with the protein and
+                <i>p</i><sub>i</sub> is cluster <i>i</i>'s share of the total absolute coefficient.</span></p>
+            <p>Read it as a count. A value near 1 means essentially all of the protein's signal sits in one cluster,
+              so its association is specific. A value of 3 means the signal is spread as if across three equal
+              clusters. A protein with twenty clusters can still have a low N_eff if one of them dominates.</p>
+            <p>Specificity was calculated separately for each tissue and ionization mode, then averaged within each
+              tissue, which is why protein pages show one value per tissue.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="multi">
+          <h2>When a cluster carries more than one annotation</h2>
+          <div class="panel-body">
+            <p>On a metabolite page, the Features column reads as <code>10 (2)</code>: ten mass features in the
+              cluster, of which two distinct annotated metabolites are present. Where that second number is above
+              one, the coefficient belongs to the cluster as a whole and might not be specific to the metabolite
+              whose page you are on.</p>
+            <p>That is not necessarily a problem. Two annotations in one cluster often means two names for closely
+              related species &#8212; a compound and its isotope, or two members of the same pathway that genuinely
+              move together. It is still worth opening the cluster page to see which features carry which annotation.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="pages">
+          <h2>The four views of the dataset</h2>
+          <div class="panel-body">
+            <p>Each page type has its own colour, carried through the whole site, so you can tell where you are at a
+              glance.</p>
+            <div class="types">
+              <div class="type" style="--c: var(--mf);">
+                <div class="name">Mass feature</div>
+                <div class="what">One peak, by m/z and retention time. Lists every protein with a non-zero
+                  coefficient for it. <b>Start here from a formula search.</b></div>
+              </div>
+              <div class="type" style="--c: var(--cl);">
+                <div class="name">Correlation cluster</div>
+                <div class="what">One protein's group of co-moving features in one tissue and ion mode, with each
+                  feature's m/z, retention time, intensity and coefficient. <b>Start here to judge whether a group is
+                  one compound.</b></div>
+              </div>
+              <div class="type" style="--c: var(--pro);">
+                <div class="name">Protein</div>
+                <div class="what">One protein, with every correlation cluster associated with it across tissues and
+                  ion modes, plus its specificity. <b>Start here from a gene name or accession.</b></div>
+              </div>
+              <div class="type" style="--c: var(--met);">
+                <div class="name">Annotated metabolite</div>
+                <div class="what">One named metabolite, with every cluster containing it and the protein behind each.
+                  <b>Start here when you know what you are looking for.</b></div>
+              </div>
+            </div>
+            <p style="margin-top:14px">Every page links onward: <i>[cluster]</i> opens the cluster behind an
+              association, <i>[protein]</i> opens the protein page, <i>[feature]</i> opens an individual mass
+              feature, and a UniProt accession opens that entry at UniProt in a new tab.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="search">
+          <h2>Searching by chemical formula</h2>
+          <div class="panel-body">
+            <p>Because features are peaks rather than names, the home page searches by formula. Enter the elemental
+              composition of the neutral molecule and UnCLAMP calculates the m/z of its common ions, then matches
+              those masses against every measured feature.</p>
+            <p>Isotope ions are only calculated when the formula contains that element. Matches are listed with the
+              mass error in ppm, so you can see how close each one is; a large error is shown in red, because a match
+              within the search window is not automatically the compound you had in mind. Retention time is not part
+              of the search, so two features matching the same mass may be entirely different compounds.</p>
+            <p>If a formula matches features that are already annotated, those annotated metabolites are offered
+              first, as the quickest route into the data.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="cite">
+          <h2>Citation, code and contact</h2>
+          <div class="panel-body">
+            <h3>Citation</h3>
+            <p>Zhang et al. Mapping uncharted metabolism through untargeted metabolite–protein covariation. bioRxiv (2026).</p>
+
+            <h3>Code availability</h3>
+            <p>R and Python scripts for LASSO regression, retention time-based protein&#8211;feature correlation
+              clustering, protein&#8211;metabolite correlation prioritization, association of Ces2h abundance with
+              metabolic traits, and website development have been deposited at GitHub.</p>
+
+            <h3>Contact</h3>
+            <p><a href="mailto:edward_chouchani@dfci.harvard.edu">edward_chouchani@dfci.harvard.edu</a></p>
+          </div>
+        </section>
+
+      </div>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#what">The idea</a></li>
+          <li><a href="#coefficients">Coefficients</a></li>
+          <li><a href="#features">Mass features and annotations</a></li>
+          <li><a href="#clusters">Correlation clusters</a></li>
+          <li><a href="#specificity">Predictor specificity (N_eff)</a></li>
+          <li><a href="#multi">Multiple annotations</a></li>
+          <li><a href="#pages">The four views of the dataset</a></li>
+          <li><a href="#search">Searching by formula</a></li>
+          <li><a href="#cite">Citation, code and contact</a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Please cite: Zhang et al. bioRxiv (2026)</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MassFeature2254_LP | UnCLAMP</title>
+  <meta name="description" content="UnCLAMP mass feature page for MassFeature80_BN (Hypotaurine, brown adipose tissue): proteins covarying with this metabolite feature.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600;700&display=swap">
+  <style>
+:root {
+  color-scheme: light;
+
+  /* Ink and surfaces */
+  --ink:        #0a2234;
+  --ink-soft:   #47637b;
+  --ink-faint:  #6f8699;
+  --page:       #f3f8fc;
+  --surface:    #ffffff;
+  --tint:       #ecf5fb;
+  --tint-deep:  #dcecf7;
+
+  /* Blues */
+  --blue-800: #083c68;
+  --blue-700: #0b5c9c;
+  --blue-600: #1276bf;
+  --blue-500: #2a96d6;
+  --blue-300: #8ec8e8;
+  --blue-200: #c3e0f2;
+
+  /* Lines */
+  --line:       #d3e4f0;
+  --line-firm:  #a9cde6;
+
+  /* Coefficient encoding: intensity carries strength, side of zero carries sign */
+  --bar-weak:   #a8d1ea;
+  --bar-strong: #0e5e9f;
+
+  --radius-card: 14px;
+  --radius-sm: 7px;
+  --focus: #0b5c9c;
+
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--blue-700); text-underline-offset: 2px; }
+a:hover { color: var(--blue-800); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(10, 60, 100, 0.03);
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.brand-name {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.brand-name b { color: var(--blue-600); font-weight: 700; }
+
+.brand-expansion {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--ink-soft);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  gap: 26px;
+  font-size: 15px;
+  flex: 0 0 auto;
+}
+
+.main-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--blue-700);
+  border-bottom-color: var(--blue-500);
+}
+
+/* ---------- Page frame ---------- */
+
+.page-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 28px 56px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink-faint);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+.breadcrumb a:hover { color: var(--blue-700); text-decoration: underline; }
+.breadcrumb strong { color: var(--ink); font-weight: 600; font-family: var(--mono); font-size: 13.5px; }
+.breadcrumb .sep { color: var(--blue-300); }
+
+/* ---------- Feature hero ---------- */
+
+.feature-head {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue-600);
+  border-radius: var(--radius-card);
+  padding: 22px 26px 0;
+  margin-bottom: 18px;
+}
+
+.feature-kicker {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(25px, 3.1vw, 33px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  background: var(--tint);
+  border: 1px solid var(--line-firm);
+  color: var(--blue-800);
+}
+
+.tag .tag-key { color: var(--ink-soft); }
+.tag .tag-value { font-weight: 600; }
+.tag .adduct { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+
+/* Annotation carries a little more weight than the other fields, but not
+   enough to look conspicuous when a feature has no annotation. */
+.tag.annotation { background: #e4f1fb; border-color: var(--blue-300); }
+.tag.annotation.is-empty { background: var(--page); border-color: var(--line); }
+.tag.annotation.is-empty .tag-value { color: var(--ink-faint); font-weight: 450; }
+
+/* Stat strip */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  margin: 0 -26px;
+}
+
+.stat {
+  padding: 14px 26px 18px;
+  border-right: 1px solid var(--line);
+}
+.stat:last-child { border-right: 0; }
+
+.stat-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stat-value .unit {
+  font-size: 13px;
+  color: var(--ink-faint);
+  font-weight: 400;
+  margin-left: 3px;
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.panel-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(0deg, var(--tint) 0%, #f7fbfe 100%);
+}
+
+.panel-title h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.panel-note { font-size: 13.5px; color: var(--ink-soft); }
+
+.association-grid {
+  display: grid;
+  grid-template-columns: minmax(430px, 0.95fr) minmax(480px, 1.05fr);
+}
+
+.subpanel { min-width: 0; }
+.subpanel + .subpanel { border-left: 1px solid var(--line); }
+
+.subpanel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.subpanel-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--blue-800);
+}
+
+.subpanel-head .count { color: var(--ink-faint); font-weight: 400; }
+
+/* ---------- Coefficient chart ---------- */
+/* Bar rows, threshold guides and the axis all share one 21% / 69% grid,
+   which keeps the zero line, the guides and the ticks in register. */
+
+.chart-wrap { padding: 18px 10px 14px 12px; }
+
+.chart-plot { position: relative; }
+
+.bar-row,
+.chart-axis-row,
+.axis-label-row {
+  display: grid;
+  grid-template-columns: 21% 69%;
+  width: 100%;
+}
+
+.bar-row {
+  align-items: center;
+  min-height: 42px;
+}
+
+.bar-label {
+  text-align: right;
+  padding-right: 13px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track { height: 26px; position: relative; min-width: 0; }
+
+.row-zero-line {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: #4a6176;
+  z-index: 2;
+}
+
+.bar {
+  position: absolute;
+  top: 3px;
+  height: 20px;
+  background: var(--bar-weak);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.bar.positive { left: 50%; width: var(--bar-half); border-radius: 0 2px 2px 0; }
+.bar.negative { right: 50%; width: var(--bar-half); border-radius: 2px 0 0 2px; }
+
+.bar-row.is-strong .bar { background: var(--bar-strong); }
+.bar-row.is-strong .bar-label { font-weight: 600; }
+.bar-row.is-strong .bar-value { color: var(--blue-800); font-weight: 600; }
+
+.bar-value {
+  position: absolute;
+  top: 4px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.positive-value { left: calc(50% + var(--bar-half) + 7px); }
+.negative-value { right: calc(50% + var(--bar-half) + 7px); }
+
+/* Long bars carry their value inside, so it never runs off the chart. */
+.bar-row .bar-value.value-inside { color: var(--blue-800); }
+.bar-row.is-strong .bar-value.value-inside { color: #ffffff; }
+.positive-value.value-inside { left: auto; right: calc(50% - var(--bar-half) + 7px); }
+.negative-value.value-inside { right: auto; left: calc(50% - var(--bar-half) + 7px); }
+
+/* Dashed guides at the strong-correlation thresholds */
+.threshold-guides {
+  position: absolute;
+  left: 21%;
+  width: 69%;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed var(--blue-500);
+  opacity: 0.55;
+}
+
+.chart-axis-row { margin-top: 2px; }
+
+.tick-track {
+  position: relative;
+  height: 28px;
+  border-top: 1px solid #4a6176;
+}
+
+.chart-tick {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1;
+}
+
+.chart-tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 1px;
+  height: 4px;
+  background: #4a6176;
+}
+
+.axis-label {
+  text-align: center;
+  margin-top: 1px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.legend-item { display: inline-flex; align-items: center; gap: 7px; }
+
+.swatch {
+  width: 22px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--bar-weak);
+  flex: 0 0 auto;
+}
+.swatch.strong { background: var(--bar-strong); }
+.swatch.guide-swatch {
+  background: none;
+  border-left: 1px dashed var(--blue-500);
+  width: 1px;
+  height: 14px;
+  margin: 0 10px;
+}
+
+/* ---------- Protein table ---------- */
+
+.table-card { display: flex; flex-direction: column; }
+
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-toggle input { accent-color: var(--blue-600); width: 15px; height: 15px; margin: 0; }
+
+.table-scroll {
+  overflow: auto;
+  max-height: 560px;
+  flex: 1 1 auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tint-deep);
+  color: var(--blue-800);
+  border-bottom: 1px solid var(--line-firm);
+  text-align: left;
+  padding: 9px 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+thead th:nth-child(2) { text-align: right; }
+
+.sort-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sort-button .arrow { font-size: 11px; color: var(--blue-600); }
+
+tbody td {
+  padding: 6px 12px;
+  border-bottom: 1px solid #eaf2f8;
+  vertical-align: middle;
+}
+
+tbody tr:hover { background: var(--tint); }
+tbody tr.is-strong { background: #f4faff; }
+tbody tr.is-strong:hover { background: var(--tint); }
+
+.gene-name { font-weight: 600; }
+.uniprot-wrap { color: var(--ink-faint); white-space: nowrap; font-family: var(--mono); font-size: 13px; }
+.uniprot-link { font-weight: 500; }
+
+.coef-cell { text-align: right; white-space: nowrap; }
+
+.coef {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+tr.is-strong .coef {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px 1px 7px;
+  border-radius: 999px;
+  background: #dcecf9;
+  border: 1px solid var(--blue-300);
+  color: var(--blue-800);
+  font-weight: 600;
+  cursor: help;
+}
+
+tr.is-strong .coef::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bar-strong);
+  flex: 0 0 auto;
+}
+
+.explore-links { white-space: nowrap; font-size: 13.5px; }
+.explore-links a { text-decoration: none; font-weight: 500; }
+.explore-links a:hover { text-decoration: underline; }
+.explore-links > * + * { margin-left: 10px; }
+.explore-links .muted { color: var(--ink-faint); cursor: default; }
+.muted { color: var(--ink-faint); }
+
+.table-note {
+  padding: 10px 14px;
+  text-align: center;
+  color: var(--ink-soft);
+  background: #f7fbfe;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.table-note .empty { display: none; }
+.table-card.filtered .table-note .all { display: none; }
+.table-card.filtered .table-note .empty { display: inline; }
+
+/* ---------- Info box ---------- */
+
+.info-box {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 20px;
+  border: 1px solid var(--line-firm);
+  border-left: 3px solid var(--blue-500);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.info-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blue-600);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.info-box strong { font-weight: 600; }
+.info-box p { margin: 5px 0 0; color: var(--ink-soft); max-width: 78ch; }
+
+/* Developer-only identifier: intentionally invisible on the page. */
+.developer-id {
+  color: var(--page);
+  background: var(--page);
+  font-size: 1px;
+  line-height: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin-top: 1px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .association-grid { grid-template-columns: 1fr; }
+  .subpanel + .subpanel { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 1040px) {
+  .brand-expansion { display: none; }
+}
+
+@media (max-width: 860px) {
+  .header-inner { flex-wrap: wrap; gap: 12px; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 560px) {
+  .header-inner { padding: 12px 16px; }
+  .page-shell { padding: 16px 14px 40px; }
+  .brand-name { font-size: 24px; }
+  .main-nav { gap: 18px; font-size: 14px; }
+  .feature-head { padding: 18px 18px 0; }
+  .stat-strip { margin: 0 -18px; }
+  .stat { padding: 12px 18px 14px; }
+  .stat-value { font-size: 17px; }
+  .chart-wrap { padding: 14px 6px 10px 8px; }
+  .bar-row, .chart-axis-row, .axis-label-row { grid-template-columns: 33% 60%; }
+  .threshold-guides { left: 33%; width: 60%; }
+  .bar-label { font-size: 13px; padding-right: 8px; }
+  .bar-value { font-size: 11px; }
+  .chart-tick { font-size: 10px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="UnCLAMP home">
+        <span class="brand-name">Un<b>CLAMP</b></span>
+        <span class="brand-expansion">Untargeted Covariation-based Learning of Associations between Metabolites and Proteins</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../mass-features.html">Mass features</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <strong>MassFeature2254_LP</strong>
+    </nav>
+
+    <section class="feature-head">
+      <p class="feature-kicker">Mass feature</p>
+      <h1>MassFeature2254_LP</h1>
+
+      <div class="feature-tags">
+        <span class="tag annotation is-empty"><span class="tag-key">Annotation</span> <span class="tag-value">none</span></span>
+        <span class="tag"><span class="tag-key">Tissue</span> <span class="tag-value">Liver (ESI+)</span></span>
+      </div>
+
+      <dl class="stat-strip">
+        <div class="stat">
+          <dt class="stat-label">m/z</dt>
+          <dd class="stat-value">494.324262</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Retention time</dt>
+          <dd class="stat-value">1.2<span class="unit">min</span></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Mean intensity</dt>
+          <dd class="stat-value">59,092</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Proteins with non-zero coefficients</dt>
+          <dd class="stat-value">42</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel associations-panel">
+      <div class="panel-title">
+        <h2>Covaried proteins</h2>
+        <span class="panel-note">Coefficients above 0.257 or below −0.255 are strong correlations in this dataset.</span>
+      </div>
+
+      <div class="association-grid">
+        <section class="subpanel chart-card" aria-labelledby="chart-title">
+          <div class="subpanel-head">
+            <h3 id="chart-title">Top protein predictors</h3>
+            <span class="count">10 largest coefficients</span>
+          </div>
+
+          <div class="chart-wrap">
+          <div class="chart-plot" data-axis-max="0.3">
+              <div class="threshold-guides" aria-hidden="true">
+                <span class="guide" style="left: 7.5%;"></span>
+                <span class="guide" style="left: 92.8333%;"></span>
+              </div>
+              <div class="chart-rows">
+                <div class="bar-row" data-coef="0.19742">
+                  <div class="bar-label" title="Spag9 (Q58A65)">Spag9</div>
+                  <div class="bar-track" style="--bar-half: 32.9033%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar positive"></div>
+                    <span class="bar-value positive-value value-inside">0.19742</span>
+                  </div>
+                </div>
+                <div class="bar-row" data-coef="0.10594">
+                  <div class="bar-label" title="Apoc1 (P34928)">Apoc1</div>
+                  <div class="bar-track" style="--bar-half: 17.6567%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar positive"></div>
+                    <span class="bar-value positive-value">0.10594</span>
+                  </div>
+                </div>
+                <div class="bar-row" data-coef="0.10499">
+                  <div class="bar-label" title="Xrcc6 (P23475)">Xrcc6</div>
+                  <div class="bar-track" style="--bar-half: 17.4983%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar positive"></div>
+                    <span class="bar-value positive-value">0.10499</span>
+                  </div>
+                </div>
+                <div class="bar-row" data-coef="0.0991">
+                  <div class="bar-label" title="Pkm (P52480)">Pkm</div>
+                  <div class="bar-track" style="--bar-half: 16.5167%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar positive"></div>
+                    <span class="bar-value positive-value">0.09910</span>
+                  </div>
+                </div>
+                <div class="bar-row" data-coef="0.08341">
+                  <div class="bar-label" title="Svil (Q8K4L3)">Svil</div>
+                  <div class="bar-track" style="--bar-half: 13.9017%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar positive"></div>
+                    <span class="bar-value positive-value">0.08341</span>
+                  </div>
+                </div>
+                <div class="bar-row" data-coef="-0.07278">
+                  <div class="bar-label" title="Abhd6 (Q8R2Y0)">Abhd6</div>
+                  <div class="bar-track" style="--bar-half: 12.13%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar negative"></div>
+                    <span class="bar-value negative-value">-0.07278</span>
+                  </div>
+                </div>
+                <div class="bar-row" data-coef="-0.08322">
+                  <div class="bar-label" title="Tst (P52196)">Tst</div>
+                  <div class="bar-track" style="--bar-half: 13.87%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar negative"></div>
+                    <span class="bar-value negative-value">-0.08322</span>
+                  </div>
+                </div>
+                <div class="bar-row" data-coef="-0.08776">
+                  <div class="bar-label" title="Rras2 (P62071)">Rras2</div>
+                  <div class="bar-track" style="--bar-half: 14.6267%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar negative"></div>
+                    <span class="bar-value negative-value">-0.08776</span>
+                  </div>
+                </div>
+                <div class="bar-row" data-coef="-0.10074">
+                  <div class="bar-label" title="Trmt1 (Q3TX08)">Trmt1</div>
+                  <div class="bar-track" style="--bar-half: 16.79%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar negative"></div>
+                    <span class="bar-value negative-value">-0.10074</span>
+                  </div>
+                </div>
+                <div class="bar-row is-strong" data-coef="-0.25808" title="Strong correlation">
+                  <div class="bar-label" title="Slc31a1 (Q8K211)">Slc31a1</div>
+                  <div class="bar-track" style="--bar-half: 43.0133%;">
+                    <span class="row-zero-line" aria-hidden="true"></span>
+                    <div class="bar negative"></div>
+                    <span class="bar-value negative-value value-inside">-0.25808</span>
+                  </div>
+                </div>
+              </div>
+          </div>
+
+            <div class="chart-axis-row" aria-hidden="true">
+              <div></div>
+              <div class="tick-track">
+                <span class="chart-tick" style="left: 0.0%;">−0.3</span>
+                <span class="chart-tick" style="left: 16.6667%;">−0.2</span>
+                <span class="chart-tick" style="left: 33.3333%;">−0.1</span>
+                <span class="chart-tick" style="left: 50.0%;">0</span>
+                <span class="chart-tick" style="left: 66.6667%;">0.1</span>
+                <span class="chart-tick" style="left: 83.3333%;">0.2</span>
+                <span class="chart-tick" style="left: 100.0%;">0.3</span>
+              </div>
+            </div>
+            <div class="axis-label-row">
+              <div></div>
+              <p class="axis-label">coefficient</p>
+            </div>
+          </div>
+
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch strong" aria-hidden="true"></span> Strong correlation</span>
+            <span class="legend-item"><span class="swatch" aria-hidden="true"></span> Other non-zero coefficient</span>
+            <span class="legend-item"><span class="swatch guide-swatch" aria-hidden="true"></span> Threshold (−0.255, 0.257)</span>
+          </div>
+        </section>
+
+        <section class="subpanel table-card" aria-labelledby="table-title">
+          <div class="subpanel-head">
+            <h3 id="table-title">All proteins with non-zero coefficients <span class="count">(n = 42)</span></h3>
+            <label class="filter-toggle">
+              <input type="checkbox" id="strong-only"> Strong correlations only
+            </label>
+          </div>
+          <div class="table-scroll" tabindex="0">
+            <table id="protein-table">
+              <thead>
+                <tr>
+                  <th><button class="sort-button" data-sort="text">Gene (UniProt) <span class="arrow">&#8597;</span></button></th>
+                  <th aria-sort="descending"><button class="sort-button" data-sort="number" data-initial-sort="descending">Coefficient <span class="arrow">&#8595;</span></button></th>
+                  <th>Explore</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-coef="0.19742">
+                  <td data-sort-value="Spag9">
+                    <span class="gene-name">Spag9</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q58A65/entry" target="_blank" rel="noopener noreferrer" title="Open Q58A65 in UniProt">Q58A65</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.19742"><span class="coef">0.19742</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q58A65_LPcluster02.html" title="Open cluster Q58A65_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q58A65.html" title="Open the UnCLAMP protein page for Spag9 (Q58A65)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.10594">
+                  <td data-sort-value="Apoc1">
+                    <span class="gene-name">Apoc1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P34928/entry" target="_blank" rel="noopener noreferrer" title="Open P34928 in UniProt">P34928</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.10594"><span class="coef">0.10594</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P34928_LPcluster03.html" title="Open cluster P34928_LPcluster03">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P34928.html" title="Open the UnCLAMP protein page for Apoc1 (P34928)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.10499">
+                  <td data-sort-value="Xrcc6">
+                    <span class="gene-name">Xrcc6</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P23475/entry" target="_blank" rel="noopener noreferrer" title="Open P23475 in UniProt">P23475</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.10499"><span class="coef">0.10499</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P23475_LPcluster02.html" title="Open cluster P23475_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P23475.html" title="Open the UnCLAMP protein page for Xrcc6 (P23475)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.0991">
+                  <td data-sort-value="Pkm">
+                    <span class="gene-name">Pkm</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P52480/entry" target="_blank" rel="noopener noreferrer" title="Open P52480 in UniProt">P52480</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.0991"><span class="coef">0.09910</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P52480_LPcluster02.html" title="Open cluster P52480_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P52480.html" title="Open the UnCLAMP protein page for Pkm (P52480)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.08341">
+                  <td data-sort-value="Svil">
+                    <span class="gene-name">Svil</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8K4L3/entry" target="_blank" rel="noopener noreferrer" title="Open Q8K4L3 in UniProt">Q8K4L3</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.08341"><span class="coef">0.08341</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8K4L3_LPcluster02.html" title="Open cluster Q8K4L3_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8K4L3.html" title="Open the UnCLAMP protein page for Svil (Q8K4L3)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.0754">
+                  <td data-sort-value="Acox3">
+                    <span class="gene-name">Acox3</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9EPL9/entry" target="_blank" rel="noopener noreferrer" title="Open Q9EPL9 in UniProt">Q9EPL9</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.0754"><span class="coef">0.07540</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9EPL9_LPcluster02.html" title="Open cluster Q9EPL9_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9EPL9.html" title="Open the UnCLAMP protein page for Acox3 (Q9EPL9)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.06611">
+                  <td data-sort-value="Arsb">
+                    <span class="gene-name">Arsb</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P50429/entry" target="_blank" rel="noopener noreferrer" title="Open P50429 in UniProt">P50429</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.06611"><span class="coef">0.06611</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P50429_LPcluster02.html" title="Open cluster P50429_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P50429.html" title="Open the UnCLAMP protein page for Arsb (P50429)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.06346">
+                  <td data-sort-value="Cert1">
+                    <span class="gene-name">Cert1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9EQG9/entry" target="_blank" rel="noopener noreferrer" title="Open Q9EQG9 in UniProt">Q9EQG9</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.06346"><span class="coef">0.06346</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9EQG9_LPcluster01.html" title="Open cluster Q9EQG9_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9EQG9.html" title="Open the UnCLAMP protein page for Cert1 (Q9EQG9)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.04511">
+                  <td data-sort-value="Setd3">
+                    <span class="gene-name">Setd3</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q91WC0/entry" target="_blank" rel="noopener noreferrer" title="Open Q91WC0 in UniProt">Q91WC0</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.04511"><span class="coef">0.04511</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q91WC0_LPcluster02.html" title="Open cluster Q91WC0_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q91WC0.html" title="Open the UnCLAMP protein page for Setd3 (Q91WC0)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.03337">
+                  <td data-sort-value="Scd1">
+                    <span class="gene-name">Scd1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P13516/entry" target="_blank" rel="noopener noreferrer" title="Open P13516 in UniProt">P13516</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.03337"><span class="coef">0.03337</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P13516_LPcluster03.html" title="Open cluster P13516_LPcluster03">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P13516.html" title="Open the UnCLAMP protein page for Scd1 (P13516)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.02911">
+                  <td data-sort-value="Acaca">
+                    <span class="gene-name">Acaca</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q5SWU9-2/entry" target="_blank" rel="noopener noreferrer" title="Open Q5SWU9-2 in UniProt">Q5SWU9-2</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.02911"><span class="coef">0.02911</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q5SWU9-2_LPcluster02.html" title="Open cluster Q5SWU9-2_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q5SWU9-2.html" title="Open the UnCLAMP protein page for Acaca (Q5SWU9-2)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.02693">
+                  <td data-sort-value="Jchain">
+                    <span class="gene-name">Jchain</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P01592/entry" target="_blank" rel="noopener noreferrer" title="Open P01592 in UniProt">P01592</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.02693"><span class="coef">0.02693</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P01592_LPcluster02.html" title="Open cluster P01592_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P01592.html" title="Open the UnCLAMP protein page for Jchain (P01592)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.02683">
+                  <td data-sort-value="Acss2">
+                    <span class="gene-name">Acss2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9QXG4/entry" target="_blank" rel="noopener noreferrer" title="Open Q9QXG4 in UniProt">Q9QXG4</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.02683"><span class="coef">0.02683</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9QXG4_LPcluster01.html" title="Open cluster Q9QXG4_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9QXG4.html" title="Open the UnCLAMP protein page for Acss2 (Q9QXG4)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.02138">
+                  <td data-sort-value="Cdc42bpg">
+                    <span class="gene-name">Cdc42bpg</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q80UW5/entry" target="_blank" rel="noopener noreferrer" title="Open Q80UW5 in UniProt">Q80UW5</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.02138"><span class="coef">0.02138</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q80UW5_LPcluster01.html" title="Open cluster Q80UW5_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q80UW5.html" title="Open the UnCLAMP protein page for Cdc42bpg (Q80UW5)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.01286">
+                  <td data-sort-value="Nln">
+                    <span class="gene-name">Nln</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q91YP2/entry" target="_blank" rel="noopener noreferrer" title="Open Q91YP2 in UniProt">Q91YP2</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.01286"><span class="coef">0.01286</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q91YP2_LPcluster01.html" title="Open cluster Q91YP2_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q91YP2.html" title="Open the UnCLAMP protein page for Nln (Q91YP2)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.01231">
+                  <td data-sort-value="Bcl2l1">
+                    <span class="gene-name">Bcl2l1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q64373/entry" target="_blank" rel="noopener noreferrer" title="Open Q64373 in UniProt">Q64373</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.01231"><span class="coef">0.01231</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q64373_LPcluster01.html" title="Open cluster Q64373_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q64373.html" title="Open the UnCLAMP protein page for Bcl2l1 (Q64373)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.00606">
+                  <td data-sort-value="Cd36">
+                    <span class="gene-name">Cd36</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q08857/entry" target="_blank" rel="noopener noreferrer" title="Open Q08857 in UniProt">Q08857</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.00606"><span class="coef">0.00606</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q08857_LPcluster02.html" title="Open cluster Q08857_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q08857.html" title="Open the UnCLAMP protein page for Cd36 (Q08857)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="0.00466">
+                  <td data-sort-value="Pafah1b3">
+                    <span class="gene-name">Pafah1b3</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q61205/entry" target="_blank" rel="noopener noreferrer" title="Open Q61205 in UniProt">Q61205</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="0.00466"><span class="coef">0.00466</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q61205_LPcluster02.html" title="Open cluster Q61205_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q61205.html" title="Open the UnCLAMP protein page for Pafah1b3 (Q61205)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.00016">
+                  <td data-sort-value="Cyp4f17">
+                    <span class="gene-name">Cyp4f17</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/G3UW78/entry" target="_blank" rel="noopener noreferrer" title="Open G3UW78 in UniProt">G3UW78</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.00016"><span class="coef">-0.00016</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_G3UW78_LPcluster01.html" title="Open cluster G3UW78_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_G3UW78.html" title="Open the UnCLAMP protein page for Cyp4f17 (G3UW78)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.00025">
+                  <td data-sort-value="Qpctl">
+                    <span class="gene-name">Qpctl</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8BH73/entry" target="_blank" rel="noopener noreferrer" title="Open Q8BH73 in UniProt">Q8BH73</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.00025"><span class="coef">-0.00025</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8BH73_LPcluster01.html" title="Open cluster Q8BH73_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8BH73.html" title="Open the UnCLAMP protein page for Qpctl (Q8BH73)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.00064">
+                  <td data-sort-value="Ablim3">
+                    <span class="gene-name">Ablim3</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q69ZX8/entry" target="_blank" rel="noopener noreferrer" title="Open Q69ZX8 in UniProt">Q69ZX8</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.00064"><span class="coef">-0.00064</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q69ZX8_LPcluster01.html" title="Open cluster Q69ZX8_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q69ZX8.html" title="Open the UnCLAMP protein page for Ablim3 (Q69ZX8)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.00155">
+                  <td data-sort-value="Ranbp6">
+                    <span class="gene-name">Ranbp6</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8BIV3/entry" target="_blank" rel="noopener noreferrer" title="Open Q8BIV3 in UniProt">Q8BIV3</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.00155"><span class="coef">-0.00155</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8BIV3_LPcluster02.html" title="Open cluster Q8BIV3_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8BIV3.html" title="Open the UnCLAMP protein page for Ranbp6 (Q8BIV3)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.00573">
+                  <td data-sort-value="Hip1r">
+                    <span class="gene-name">Hip1r</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9JKY5/entry" target="_blank" rel="noopener noreferrer" title="Open Q9JKY5 in UniProt">Q9JKY5</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.00573"><span class="coef">-0.00573</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9JKY5_LPcluster03.html" title="Open cluster Q9JKY5_LPcluster03">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9JKY5.html" title="Open the UnCLAMP protein page for Hip1r (Q9JKY5)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.0073">
+                  <td data-sort-value="Abhd1">
+                    <span class="gene-name">Abhd1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9QZC8/entry" target="_blank" rel="noopener noreferrer" title="Open Q9QZC8 in UniProt">Q9QZC8</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.0073"><span class="coef">-0.00730</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9QZC8_LPcluster01.html" title="Open cluster Q9QZC8_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9QZC8.html" title="Open the UnCLAMP protein page for Abhd1 (Q9QZC8)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.00776">
+                  <td data-sort-value="Pcp4l1">
+                    <span class="gene-name">Pcp4l1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q6W8Q3/entry" target="_blank" rel="noopener noreferrer" title="Open Q6W8Q3 in UniProt">Q6W8Q3</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.00776"><span class="coef">-0.00776</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q6W8Q3_LPcluster02.html" title="Open cluster Q6W8Q3_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q6W8Q3.html" title="Open the UnCLAMP protein page for Pcp4l1 (Q6W8Q3)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.01109">
+                  <td data-sort-value="Mbl1">
+                    <span class="gene-name">Mbl1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P39039/entry" target="_blank" rel="noopener noreferrer" title="Open P39039 in UniProt">P39039</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.01109"><span class="coef">-0.01109</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P39039_LPcluster01.html" title="Open cluster P39039_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P39039.html" title="Open the UnCLAMP protein page for Mbl1 (P39039)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.01745">
+                  <td data-sort-value="Tnfaip8l1">
+                    <span class="gene-name">Tnfaip8l1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8K288/entry" target="_blank" rel="noopener noreferrer" title="Open Q8K288 in UniProt">Q8K288</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.01745"><span class="coef">-0.01745</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8K288_LPcluster02.html" title="Open cluster Q8K288_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8K288.html" title="Open the UnCLAMP protein page for Tnfaip8l1 (Q8K288)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.02048">
+                  <td data-sort-value="Cyp4v2">
+                    <span class="gene-name">Cyp4v2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9DBW0/entry" target="_blank" rel="noopener noreferrer" title="Open Q9DBW0 in UniProt">Q9DBW0</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.02048"><span class="coef">-0.02048</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9DBW0_LPcluster01.html" title="Open cluster Q9DBW0_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9DBW0.html" title="Open the UnCLAMP protein page for Cyp4v2 (Q9DBW0)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.02251">
+                  <td data-sort-value="Tgm1">
+                    <span class="gene-name">Tgm1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9JLF6/entry" target="_blank" rel="noopener noreferrer" title="Open Q9JLF6 in UniProt">Q9JLF6</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.02251"><span class="coef">-0.02251</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9JLF6_LPcluster01.html" title="Open cluster Q9JLF6_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9JLF6.html" title="Open the UnCLAMP protein page for Tgm1 (Q9JLF6)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.0309">
+                  <td data-sort-value="Atp7a">
+                    <span class="gene-name">Atp7a</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q64430/entry" target="_blank" rel="noopener noreferrer" title="Open Q64430 in UniProt">Q64430</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.0309"><span class="coef">-0.03090</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q64430_LPcluster01.html" title="Open cluster Q64430_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q64430.html" title="Open the UnCLAMP protein page for Atp7a (Q64430)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.03249">
+                  <td data-sort-value="Zmynd8">
+                    <span class="gene-name">Zmynd8</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/A2A484/entry" target="_blank" rel="noopener noreferrer" title="Open A2A484 in UniProt">A2A484</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.03249"><span class="coef">-0.03249</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_A2A484_LPcluster01.html" title="Open cluster A2A484_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_A2A484.html" title="Open the UnCLAMP protein page for Zmynd8 (A2A484)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.03649">
+                  <td data-sort-value="Phlda1">
+                    <span class="gene-name">Phlda1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q62392/entry" target="_blank" rel="noopener noreferrer" title="Open Q62392 in UniProt">Q62392</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.03649"><span class="coef">-0.03649</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q62392_LPcluster02.html" title="Open cluster Q62392_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q62392.html" title="Open the UnCLAMP protein page for Phlda1 (Q62392)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.0374">
+                  <td data-sort-value="Fdxr">
+                    <span class="gene-name">Fdxr</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q61578/entry" target="_blank" rel="noopener noreferrer" title="Open Q61578 in UniProt">Q61578</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.0374"><span class="coef">-0.03740</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q61578_LPcluster02.html" title="Open cluster Q61578_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q61578.html" title="Open the UnCLAMP protein page for Fdxr (Q61578)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.04146">
+                  <td data-sort-value="Stam">
+                    <span class="gene-name">Stam</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P70297/entry" target="_blank" rel="noopener noreferrer" title="Open P70297 in UniProt">P70297</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.04146"><span class="coef">-0.04146</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P70297_LPcluster02.html" title="Open cluster P70297_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P70297.html" title="Open the UnCLAMP protein page for Stam (P70297)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.05016">
+                  <td data-sort-value="Fhit">
+                    <span class="gene-name">Fhit</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/O89106/entry" target="_blank" rel="noopener noreferrer" title="Open O89106 in UniProt">O89106</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.05016"><span class="coef">-0.05016</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_O89106_LPcluster03.html" title="Open cluster O89106_LPcluster03">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_O89106.html" title="Open the UnCLAMP protein page for Fhit (O89106)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.05059">
+                  <td data-sort-value="Q9CYS6-2">
+                    <span class="gene-name">Q9CYS6-2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9CYS6-2/entry" target="_blank" rel="noopener noreferrer" title="Open Q9CYS6-2 in UniProt">Q9CYS6-2</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.05059"><span class="coef">-0.05059</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9CYS6-2_LPcluster02.html" title="Open cluster Q9CYS6-2_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9CYS6-2.html" title="Open the UnCLAMP protein page for Q9CYS6-2 (Q9CYS6-2)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.05454">
+                  <td data-sort-value="Dcps">
+                    <span class="gene-name">Dcps</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q9DAR7/entry" target="_blank" rel="noopener noreferrer" title="Open Q9DAR7 in UniProt">Q9DAR7</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.05454"><span class="coef">-0.05454</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q9DAR7_LPcluster01.html" title="Open cluster Q9DAR7_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q9DAR7.html" title="Open the UnCLAMP protein page for Dcps (Q9DAR7)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.07278">
+                  <td data-sort-value="Abhd6">
+                    <span class="gene-name">Abhd6</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8R2Y0/entry" target="_blank" rel="noopener noreferrer" title="Open Q8R2Y0 in UniProt">Q8R2Y0</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.07278"><span class="coef">-0.07278</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8R2Y0_LPcluster01.html" title="Open cluster Q8R2Y0_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8R2Y0.html" title="Open the UnCLAMP protein page for Abhd6 (Q8R2Y0)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.08322">
+                  <td data-sort-value="Tst">
+                    <span class="gene-name">Tst</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P52196/entry" target="_blank" rel="noopener noreferrer" title="Open P52196 in UniProt">P52196</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.08322"><span class="coef">-0.08322</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P52196_LPcluster01.html" title="Open cluster P52196_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P52196.html" title="Open the UnCLAMP protein page for Tst (P52196)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.08776">
+                  <td data-sort-value="Rras2">
+                    <span class="gene-name">Rras2</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/P62071/entry" target="_blank" rel="noopener noreferrer" title="Open P62071 in UniProt">P62071</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.08776"><span class="coef">-0.08776</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_P62071_LPcluster01.html" title="Open cluster P62071_LPcluster01">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_P62071.html" title="Open the UnCLAMP protein page for Rras2 (P62071)">[protein]</a>
+                  </td>
+                </tr>
+                <tr data-coef="-0.10074">
+                  <td data-sort-value="Trmt1">
+                    <span class="gene-name">Trmt1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q3TX08/entry" target="_blank" rel="noopener noreferrer" title="Open Q3TX08 in UniProt">Q3TX08</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.10074"><span class="coef">-0.10074</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q3TX08_LPcluster03.html" title="Open cluster Q3TX08_LPcluster03">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q3TX08.html" title="Open the UnCLAMP protein page for Trmt1 (Q3TX08)">[protein]</a>
+                  </td>
+                </tr>
+                <tr class="is-strong" data-coef="-0.25808">
+                  <td data-sort-value="Slc31a1">
+                    <span class="gene-name">Slc31a1</span>
+                    <span class="uniprot-wrap">(<a class="uniprot-link" href="https://www.uniprot.org/uniprotkb/Q8K211/entry" target="_blank" rel="noopener noreferrer" title="Open Q8K211 in UniProt">Q8K211</a>)</span>
+                  </td>
+                  <td class="coef-cell" data-value="-0.25808"><span class="coef" title="Strong correlation">-0.25808</span></td>
+                  <td class="explore-links">
+                    <a href="../Cl/UnCLAMP_Q8K211_LPcluster02.html" title="Open cluster Q8K211_LPcluster02">[cluster]</a>
+                    <a href="../Pro/UnCLAMP_Q8K211.html" title="Open the UnCLAMP protein page for Slc31a1 (Q8K211)">[protein]</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-note">
+            <span class="all">Scroll to view all 42 proteins. Click Gene or Coefficient to sort.</span>
+            <span class="empty">Showing 1 strong correlations of 42 proteins.</span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="info-box">
+      <div class="info-icon" aria-hidden="true">i</div>
+      <div>
+        <strong>Explore related information</strong>
+        <p>Click a UniProt accession to open its UniProt entry. Use <em>[protein]</em> to visit the UnCLAMP protein page, or <em>[cluster]</em> to inspect supporting mass features for this metabolite&#8211;protein association.</p>
+      </div>
+    </aside>
+
+    <!-- Developer-only identifier: intentionally visually hidden on the page. -->
+    <div class="developer-id" aria-hidden="true" data-feature-id="MassFeature2254_LP$494.324262@1.2!59092">Mass feature ID: MassFeature2254_LP$494.324262@1.2!59092</div>
+  </main>
+
+  <script>
+(() => {
+  /* Strong-correlation thresholds for this dataset. Change these two numbers
+     to retune highlighting; the chart guides read them from CSS custom
+     properties set below, so markup does not need to be regenerated. */
+  const POS_THRESHOLD = 0.257;
+  const NEG_THRESHOLD = -0.255;
+  const plot = document.querySelector('.chart-plot');
+  const AXIS_MAX = plot && plot.dataset.axisMax ? Number(plot.dataset.axisMax) : 1.5;
+
+  const isStrong = (v) => v > POS_THRESHOLD || v < NEG_THRESHOLD;
+
+  // Mark strong rows (also applied server-side; this keeps the two in sync
+  // if thresholds change) and attach the hover explanation.
+  document.querySelectorAll('.bar-row[data-coef]').forEach((row) => {
+    const strong = isStrong(Number(row.dataset.coef));
+    row.classList.toggle('is-strong', strong);
+    if (strong) row.title = 'Strong correlation';
+  });
+
+  document.querySelectorAll('#protein-table tbody tr[data-coef]').forEach((tr) => {
+    const strong = isStrong(Number(tr.dataset.coef));
+    tr.classList.toggle('is-strong', strong);
+    const coef = tr.querySelector('.coef');
+    if (coef) {
+      if (strong) {
+        coef.title = 'Strong correlation';
+        coef.setAttribute('aria-label', coef.textContent.trim() + ' — strong correlation');
+      } else {
+        coef.removeAttribute('title');
+        coef.removeAttribute('aria-label');
+      }
+    }
+  });
+
+  // Keep the dashed chart guides on the thresholds.
+  const guides = document.querySelectorAll('.threshold-guides .guide');
+  if (guides.length === 2) {
+    guides[0].style.left = (50 + (NEG_THRESHOLD / (AXIS_MAX * 2)) * 100).toFixed(4) + '%';
+    guides[1].style.left = (50 + (POS_THRESHOLD / (AXIS_MAX * 2)) * 100).toFixed(4) + '%';
+  }
+
+  // Filter: strong correlations only.
+  const card = document.querySelector('.table-card');
+  const toggle = document.querySelector('#strong-only');
+  if (toggle && card) {
+    toggle.addEventListener('change', () => {
+      card.classList.toggle('filtered', toggle.checked);
+      card.querySelectorAll('tbody tr').forEach((tr) => {
+        tr.hidden = toggle.checked && !tr.classList.contains('is-strong');
+      });
+    });
+  }
+
+  // Column sorting.
+  const table = document.querySelector('#protein-table');
+  if (!table) return;
+
+  const tbody = table.querySelector('tbody');
+  const buttons = table.querySelectorAll('.sort-button');
+  // The generated table is initially sorted by coefficient, high to low.
+  let state = { column: 1, ascending: false };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const th = button.closest('th');
+      const column = Array.from(th.parentElement.children).indexOf(th);
+      const type = button.dataset.sort;
+
+      const ascending = state.column === column ? !state.ascending : true;
+      state = { column, ascending };
+
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a, b) => {
+        const aCell = a.children[column];
+        const bCell = b.children[column];
+        const aValue = aCell.dataset.value ?? aCell.dataset.sortValue ?? aCell.textContent.trim();
+        const bValue = bCell.dataset.value ?? bCell.dataset.sortValue ?? bCell.textContent.trim();
+
+        let result;
+        if (type === 'number') {
+          result = Number(aValue) - Number(bValue);
+        } else {
+          result = aValue.localeCompare(bValue, undefined, { numeric: true, sensitivity: 'base' });
+        }
+        return ascending ? result : -result;
+      });
+
+      rows.forEach((row) => tbody.appendChild(row));
+      buttons.forEach((b) => {
+        b.closest('th').setAttribute('aria-sort', 'none');
+        const icon = b.querySelector('.arrow');
+        if (icon) icon.textContent = '\u2195';
+      });
+      th.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+      const icon = button.querySelector('.arrow');
+      if (icon) icon.textContent = ascending ? '\u2191' : '\u2193';
+    });
+  });
+})();
+  </script>
+</body>
+</html>
